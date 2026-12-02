@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Redmen 13U Yearbook</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap">
@@ -40,29 +40,29 @@ button.primary{background:var(--red);border-color:var(--red)}
 <div class="app">
   <header>
     <h1>Tewksbury <span>Redmen</span> 13U · Season 2026</h1>
-    <div class="sub">Макет альбома · обложка + 12 страниц</div>
+    <div class="sub">Yearbook · cover + 12 pages</div>
   </header>
   <div class="stage" id="stage">
-    <div class="loading" id="loading">Загружаю страницы…</div>
+    <div class="loading" id="loading">Loading pages…</div>
     <div id="book"></div>
   </div>
   <div class="bar">
-    <button type="button" id="prev" aria-label="Предыдущий разворот">← Назад</button>
-    <div class="count" id="count"><b>Обложка</b></div>
-    <button type="button" id="next" class="primary" aria-label="Следующий разворот">Вперёд →</button>
-    <button type="button" id="fs">На весь экран</button>
+    <button type="button" id="prev" aria-label="Previous spread">← Back</button>
+    <div class="count" id="count"><b>Cover</b></div>
+    <button type="button" id="next" class="primary" aria-label="Next spread">Next →</button>
+    <button type="button" id="fs">Full screen</button>
   </div>
-  <div class="hint">Листайте стрелками, кликом по краю страницы или свайпом</div>
+  <div class="hint">Flip with the arrow keys, by clicking a page edge, or by swiping</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 const PAGES=[
- ['00_front_cover','Обложка'],
+ ['00_front_cover','Cover'],
  ['page_01','1'],['page_02','2'],['page_03','3'],['page_04','4'],['page_05','5'],
  ['page_06','6'],['page_07','7'],['page_08','8'],['page_09','9'],['page_10','10'],
  ['page_11','11'],['page_12','12'],
- ['13_back_cover','Задняя обложка']];
+ ['13_back_cover','Back cover']];
 const book=document.getElementById('book');
 PAGES.forEach(([f],i)=>{
   const d=document.createElement('div');d.className='page';
@@ -80,11 +80,11 @@ function size(){
   return {w:Math.floor(w),h:Math.floor(w*RATIO),narrow};
 }
 function label(i){
-  if(i===0)return '<b>Обложка</b>';
-  if(i>=PAGES.length-1)return '<b>Задняя обложка</b>';
+  if(i===0)return '<b>Cover</b>';
+  if(i>=PAGES.length-1)return '<b>Back cover</b>';
   const a=i%2===1?i:i-1;
-  if(pf&&pf.getOrientation()==='portrait')return 'Стр. <b>'+PAGES[i][1]+'</b> / 12';
-  return 'Стр. <b>'+PAGES[a][1]+'–'+PAGES[a+1][1]+'</b> / 12';
+  if(pf&&pf.getOrientation()==='portrait')return 'Page <b>'+PAGES[i][1]+'</b> / 12';
+  return 'Pages <b>'+PAGES[a][1]+'–'+PAGES[a+1][1]+'</b> / 12';
 }
 function build(){
   const s=size();
@@ -101,10 +101,10 @@ document.getElementById('next').onclick=()=>pf&&pf.flipNext();
 document.addEventListener('keydown',e=>{if(!pf)return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
 document.getElementById('fs').onclick=async()=>{
   try{ if(document.fullscreenElement){await document.exitFullscreen()} else {await document.documentElement.requestFullscreen()} }
-  catch(e){document.getElementById('fs').textContent='Недоступно здесь'}
+  catch(e){document.getElementById('fs').textContent='Not available here'}
 };
 function fitWrap(){const s=size();book.style.width=(s.narrow?s.w:2*s.w)+'px';book.style.height=s.h+'px';}
 fitWrap();addEventListener('resize',fitWrap);
-document.addEventListener('fullscreenchange',()=>{document.getElementById('fs').textContent=document.fullscreenElement?'Выйти из полноэкранного':'На весь экран'});
+document.addEventListener('fullscreenchange',()=>{document.getElementById('fs').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
 </script>
 </body></html>
