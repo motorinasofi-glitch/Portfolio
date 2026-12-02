@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Redmen 13U Yearbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* layout: a dark "stadium at night" stage, the book centered, a slim control bar under it */
+:root{
+  --stage:#070D18; --stage2:#12223D; --ink:#EEF2F8; --muted:#8C9AB2;
+  --red:#D3202F; --line:rgba(255,255,255,.14);
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --label:'Barlow Condensed','Arial Narrow',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse 70% 60% at 50% 42%,var(--stage2) 0%,var(--stage) 70%) var(--stage);color:var(--ink);font-family:var(--label);overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(20px,2.4vw,30px);letter-spacing:.02em;margin:0;line-height:1}
+h1 span{color:var(--red)}
+.sub{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#book{filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
+.page{background:#0A1424;overflow:hidden}
+.page img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.spine{position:absolute;inset:0;pointer-events:none}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding-top:10px}
+button{font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);padding:9px 16px;cursor:pointer;border-radius:2px}
+button:hover{border-color:var(--red)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button.primary{background:var(--red);border-color:var(--red)}
+.count{min-width:150px;text-align:center;font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.count b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04em}
+.hint{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;text-align:center;padding-top:6px}
+.loading{position:absolute;font-size:14px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+</style>
+</head><body>
+
+<div class="app">
+  <header>
+    <h1>Tewksbury <span>Redmen</span> 13U · Season 2026</h1>
+    <div class="sub">Макет альбома · обложка + 12 страниц</div>
+  </header>
+  <div class="stage" id="stage">
+    <div class="loading" id="loading">Загружаю страницы…</div>
+    <div id="book"></div>
+  </div>
+  <div class="bar">
+    <button type="button" id="prev" aria-label="Предыдущий разворот">← Назад</button>
+    <div class="count" id="count"><b>Обложка</b></div>
+    <button type="button" id="next" class="primary" aria-label="Следующий разворот">Вперёд →</button>
+    <button type="button" id="fs">На весь экран</button>
+  </div>
+  <div class="hint">Листайте стрелками, кликом по краю страницы или свайпом</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+const PAGES=[
+ ['00_front_cover','Обложка'],
+ ['page_01','1'],['page_02','2'],['page_03','3'],['page_04','4'],['page_05','5'],
+ ['page_06','6'],['page_07','7'],['page_08','8'],['page_09','9'],['page_10','10'],
+ ['page_11','11'],['page_12','12'],
+ ['13_back_cover','Задняя обложка']];
+const book=document.getElementById('book');
+PAGES.forEach(([f],i)=>{
+  const d=document.createElement('div');d.className='page';
+  if(i===0||i===PAGES.length-1)d.dataset.density='hard';
+  const im=document.createElement('img');im.src='pages/'+f+'.jpg';im.alt=f;im.draggable=false;
+  d.appendChild(im);book.appendChild(d);
+});
+const RATIO=1391/1800;
+let pf=null;
+function size(){
+  const st=document.getElementById('stage').getBoundingClientRect();
+  const narrow=st.width<700;
+  const perPageW=narrow?st.width:st.width/2;
+  let w=Math.min(perPageW, st.height/RATIO);
+  return {w:Math.floor(w),h:Math.floor(w*RATIO),narrow};
+}
+function label(i){
+  if(i===0)return '<b>Обложка</b>';
+  if(i>=PAGES.length-1)return '<b>Задняя обложка</b>';
+  const a=i%2===1?i:i-1;
+  if(pf&&pf.getOrientation()==='portrait')return 'Стр. <b>'+PAGES[i][1]+'</b> / 12';
+  return 'Стр. <b>'+PAGES[a][1]+'–'+PAGES[a+1][1]+'</b> / 12';
+}
+function build(){
+  const s=size();
+  pf=new St.PageFlip(book,{width:1800,height:1391,size:'stretch',minWidth:200,maxWidth:4000,minHeight:150,maxHeight:3200,autoSize:true,showCover:true,usePortrait:s.narrow,
+    maxShadowOpacity:.55,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
+  pf.loadFromHTML(document.querySelectorAll('#book .page'));
+  pf.on('flip',e=>{document.getElementById('count').innerHTML=label(e.data)});
+  document.getElementById('loading').hidden=true;
+}
+fitWrap&&0;let ready=0;const imgs=[...book.querySelectorAll('img')];
+imgs.forEach(im=>{const done=()=>{if(++ready===imgs.length)build()};im.complete?done():(im.onload=done,im.onerror=done)});
+document.getElementById('prev').onclick=()=>pf&&pf.flipPrev();
+document.getElementById('next').onclick=()=>pf&&pf.flipNext();
+document.addEventListener('keydown',e=>{if(!pf)return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+document.getElementById('fs').onclick=async()=>{
+  try{ if(document.fullscreenElement){await document.exitFullscreen()} else {await document.documentElement.requestFullscreen()} }
+  catch(e){document.getElementById('fs').textContent='Недоступно здесь'}
+};
+function fitWrap(){const s=size();book.style.width=(s.narrow?s.w:2*s.w)+'px';book.style.height=s.h+'px';}
+fitWrap();addEventListener('resize',fitWrap);
+document.addEventListener('fullscreenchange',()=>{document.getElementById('fs').textContent=document.fullscreenElement?'Выйти из полноэкранного':'На весь экран'});
+</script>
+</body></html>
