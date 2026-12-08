@@ -11,8 +11,10 @@
   --c-accent-soft: #dfe7ec;
   --c-light: #fbfaf7;
 
-  --f-sans: 'Manrope', system-ui, sans-serif;
-  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-sans: 'Inter Tight', system-ui, sans-serif;
+  --f-serif: 'Playfair Display', Georgia, serif;
+  --lh-h1: .84;
+  --lh-h2: .92;
 
   --fs-hero: clamp(3.2rem, 9.2vw, 9.5rem);
   --fs-h2: clamp(2.4rem, 5.4vw, 5.2rem);
@@ -131,8 +133,8 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .tag { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--c-mute); }
 .tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c-accent); }
 .tag--light { color: rgba(246, 243, 238, .6); }
-.h2 { font: 300 var(--fs-h2)/1 var(--f-sans); letter-spacing: -.045em; margin: 0 0 clamp(40px, 6vw, 80px); max-width: 14ch; }
-.h2 em { font-size: 1.08em; }
+.h2 { font: 300 var(--fs-h2)/var(--lh-h2) var(--f-sans); letter-spacing: -.05em; margin: 0 0 clamp(40px, 6vw, 80px); max-width: 14ch; }
+.h2 em { font-size: .96em; letter-spacing: -.04em; }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--c-mute); margin: 0; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #5fbf8f; box-shadow: 0 0 0 0 rgba(95, 191, 143, .5); animation: ping 2s infinite; }
 @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(95, 191, 143, 0); } 100% { box-shadow: 0 0 0 0 rgba(95, 191, 143, 0); } }
@@ -145,9 +147,9 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .hero { padding-top: clamp(110px, 14vh, 150px); }
 .hero__top { display: grid; grid-template-columns: 1fr minmax(260px, 360px); grid-template-rows: auto 1fr; column-gap: var(--gap); align-items: end; }
 .hero__top .eyebrow { grid-column: 1 / -1; margin-bottom: 28px; }
-.hero__title { margin: 0; font: 300 var(--fs-hero)/.92 var(--f-sans); letter-spacing: -.055em; }
-.hero__title em { font-size: 1.1em; letter-spacing: -.03em; }
-.line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero__title { margin: 0; font: 300 var(--fs-hero)/var(--lh-h1) var(--f-sans); letter-spacing: -.06em; }
+.hero__title em { font-size: .96em; letter-spacing: -.04em; }
+.line { display: block; overflow: hidden; padding: .04em 0 .12em; margin-bottom: -.16em; }
 .line > span { display: inline-block; transform: translateY(110%); transition: transform 1.3s var(--ease); }
 .is-ready .line > span { transform: none; }
 .is-ready .line:nth-child(2) > span { transition-delay: .08s; }
@@ -292,7 +294,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .book__bg { position: absolute; inset: -20%; background: radial-gradient(40% 50% at var(--mx, 70%) var(--my, 40%), rgba(111, 143, 166, .55), transparent 70%), radial-gradient(30% 40% at 20% 80%, rgba(223, 231, 236, .12), transparent 70%); filter: blur(30px); transition: background .2s; }
 .book__inner { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--gap) clamp(32px, 6vw, 96px); align-items: end; }
 .book .tag { grid-column: 1 / -1; }
-.book__title { margin: 0; font: 300 clamp(3.4rem, 10vw, 10rem)/.9 var(--f-sans); letter-spacing: -.06em; }
+.book__title { margin: 0; font: 300 clamp(3.4rem, 10vw, 10rem)/var(--lh-h1) var(--f-sans); letter-spacing: -.06em; }
 .form { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; position: relative; }
 .field { position: relative; width: 100%; display: block; }
 .field input { width: 100%; padding: 26px 0 12px; background: none; border: 0; border-bottom: 1px solid rgba(246, 243, 238, .25); color: var(--c-pearl); font: 400 1.15rem var(--f-sans); outline: none; transition: border-color .3s; }
@@ -352,7 +354,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 
 /* заголовки h2 поднимаются по словам */
 .h2.rv { opacity: 1; transform: none; }
-.h2 .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.h2 .wd { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em 0 .14em; margin: -.04em 0 -.14em; }
 .h2 .wd > span { display: inline-block; transform: translateY(105%) rotate(4deg); transform-origin: left bottom; transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * 60ms); }
 .h2.is-in .wd > span { transform: none; }
 
