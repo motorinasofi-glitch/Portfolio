@@ -136,6 +136,14 @@ content:
       required: true
       options:
         maxlength: 130
+    - name: usp
+      label: Плашки-УТП под заголовком
+      type: string
+      description: 1–3 короткие фразы, например «Первое демо сайта — за 24 часа».
+      options:
+        maxlength: 40
+      list:
+        max: 3
     - name: button
       label: Текст кнопки
       type: string
@@ -824,6 +832,14 @@ content:
       required: true
       options:
         maxlength: 130
+    - name: usp
+      label: Плашки-УТП под заголовком
+      type: string
+      description: 1–3 короткие фразы, например «First website demo within 24 hours».
+      options:
+        maxlength: 40
+      list:
+        max: 3
     - name: button
       label: Текст кнопки
       type: string

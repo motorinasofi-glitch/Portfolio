@@ -24,7 +24,7 @@
       e.target.dispatchEvent(new CustomEvent('m-in'));
       inView.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px 10% 0px', threshold: 0 });
 
   /* ---------- 1. Прелоадер ---------- */
   (function preloader() {
@@ -422,5 +422,72 @@
     }
 
     requestAnimationFrame(loop);
+  })();
+
+  /* ---------- 13. Шаги прокрутки: первый экран → «Портфолио» → широкий кейс ----------
+     Только мышь/тачпад на компьютере. Один жест колеса = один шаг.
+     Ниже широкого кейса прокрутка обычная. */
+  (function scrollSteps() {
+    if (!finePointer) return;
+    var cases = document.querySelector('.cases');
+    var wide = document.querySelector('.case--wide .case__media');
+    var header = document.querySelector('.header');
+    if (!cases || !wide) return;
+
+    function stops() {
+      var y = window.scrollY;
+      // Место под шапку (она может быть спрятана в момент расчёта — берём её высоту + отступ сверху)
+      var hb = header ? header.offsetHeight + 16 : 0;
+      return [
+        0,
+        Math.round(cases.getBoundingClientRect().top + y),
+        Math.round(wide.getBoundingClientRect().top + y - hb - 8)
+      ];
+    }
+
+    var busy = false, lastWheel = 0;
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function go(to) {
+      busy = true;
+      if (window.lenis) {
+        window.lenis.scrollTo(to, { duration: 1, easing: ease, lock: true, force: true,
+          onComplete: function () { busy = false; } });
+        return;
+      }
+      var from = window.scrollY, start = performance.now(), D = 1000;
+      (function step(now) {
+        var k = Math.min(1, (now - start) / D);
+        window.scrollTo(0, from + (to - from) * ease(k));
+        if (k < 1) requestAnimationFrame(step);
+        else busy = false;
+      })(start);
+    }
+
+    // true — жест забрали себе (обычную прокрутку надо отменить)
+    function gate(e, dy) {
+      if (!e || e.type !== 'wheel' || phone.matches || e.ctrlKey) return false;
+      var now = performance.now();
+      var gap = now - lastWheel;
+      lastWheel = now;
+      var s = stops(), y = window.scrollY, last = s[s.length - 1];
+      var down = dy > 0;
+      // Вне зоны шагов — обычная прокрутка
+      if (down ? y >= last - 40 : (y > last + 40 || y <= 0)) return false;
+      // Пока едем или пока гаснет инерция тачпада — новый шаг не начинаем
+      if (busy || gap < 160 || Math.abs(dy) < 4) return true;
+      var target = down
+        ? s.filter(function (v) { return v > y + 40; })[0]
+        : s.filter(function (v) { return v < y - 40; }).pop();
+      if (target != null) go(target);
+      return true;
+    }
+
+    if (window.lenis) {
+      window.mScrollGate = function (e, dy) { return !gate(e, dy); };
+    } else {
+      window.addEventListener('wheel', function (e) {
+        if (gate(e, e.deltaY)) e.preventDefault();
+      }, { passive: false });
+    }
   })();
 })();

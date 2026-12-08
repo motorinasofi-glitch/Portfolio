@@ -3,5 +3,10 @@
   "photo_alt": "Sofia",
   "caption": "Hi there! I'm Sofia,\nweb and graphic designer",
   "title": "I design and build business websites: \nfrom one-page sites to multi-page platforms \nfor your company",
-  "button": "Discuss a project"
+  "usp": [
+    "Live website demo — within 24 hours",
+    "Turnkey landing page — in 3–5 days",
+    "Design and development — by one person"
+  ],
+  "button": "Get a demo in 24 hours"
 }

@@ -206,15 +206,16 @@
   --dot: 5px;                     /* точка перед рубрикой в «Вопросах» */
 
   /* --- Анимации появления при скролле (по образцу lessestudio.com, не из Figma) --- */
-  --reveal-duration: 1s;
+  --reveal-duration: 0.7s;
   --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --reveal-shift: 40px;            /* на сколько блок поднимается при появлении */
-  --reveal-stagger: 100ms;         /* задержка между соседними блоками */
-  --word-stagger: 40ms;            /* задержка между словами заголовка */
+  --reveal-stagger: 60ms;         /* задержка между соседними блоками */
+  --word-stagger: 22ms;            /* задержка между словами заголовка */
 
   /* --- Закреплённая шапка-плашки при скролле (по образцу lessestudio.com, не из Figma) --- */
   --plate-bg: color-mix(in srgb, var(--c-night) 65%, transparent);  /* фон плашки: цвет Hero, 65% */
   --plate-pill-bg: color-mix(in srgb, var(--c-light) 14%, transparent); /* подложка пункта при наведении */
+  --hero-usp-line: color-mix(in srgb, var(--c-light) 18%, transparent); /* разделитель в полосе фактов на первом экране */
   --plate-blur: 24px;
   --plate-height: 52px;
   --plate-radius: 16px;

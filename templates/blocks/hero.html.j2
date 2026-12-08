@@ -25,6 +25,18 @@
           {% if hero.title %}
           <h1 class="hero__title">{{ hero.title|br }}</h1>
           {% endif %}
+          {% if hero.usp %}
+          {# УТП: короткие плашки под заголовком. Список — data/<язык>/hero.json → usp #}
+          <ul class="hero__usp">
+            {% for item in hero.usp %}
+            {# «Что — значение»: до тире — подпись, после — крупное значение. Без тире — одна строка #}
+            {% if item %}
+            {% set parts = item.split(' — ', 1) %}
+            <li>{% if parts|length == 2 %}<span class="hero__usp-label">{{ parts[0] }}</span><span class="hero__usp-value">{{ parts[1] }}</span>{% else %}<span class="hero__usp-value">{{ item }}</span>{% endif %}</li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+          {% endif %}
           {% if hero.button %}
           <a class="btn" href="#contact">
             {{ hero.button }}

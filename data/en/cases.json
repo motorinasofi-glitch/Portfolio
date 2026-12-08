@@ -55,15 +55,16 @@
       "wide": false
     },
     {
-      "image": "assets/img/case-showroom.webp",
-      "alt": "RUs.voyages showroom concept",
-      "title": "“RUs.voyages” showroom concept",
+      "image": "assets/img/case-doma.jpg",
+      "alt": "Website for the Doma developer",
+      "title": "Turnkey website for the Doma developer",
       "tags": [
-        "landing page",
-        "AI"
+        "turnkey",
+        "real estate",
+        "strategy"
       ],
-      "text": "A landing page made with AI image generation",
-      "link": "#",
+      "text": "Turnkey: from analysis to shaping the company's approach with the client, so the site shows what sets it apart",
+      "link": "https://esgdoma.ru/",
       "wide": false
     }
   ]

@@ -222,10 +222,10 @@
 
 .case:hover .case__img { scale: 1.17; }
 
-/* Картинка открывается снизу вверх, когда кейс заходит в экран */
+/* Картинка открывается сверху вниз, когда кейс заходит в экран */
 .m-on .case__media {
-  clip-path: inset(100% 0 0 0 round var(--radius-card));
-  transition: clip-path 1.3s var(--m-ease), transform 0.6s var(--m-ease-out);
+  clip-path: inset(0 0 100% 0 round var(--radius-card));
+  transition: clip-path 0.9s var(--m-ease), transform 0.6s var(--m-ease-out);
 }
 
 .m-on .case.m-in .case__media {
@@ -250,8 +250,8 @@
 
 .case__btn { z-index: 2; }
 
-/* ---------- 6. Заголовки с акцентом: перелив по цвету ---------- */
-.cases__accent,
+/* ---------- 6. Заголовки с акцентом: перелив по цвету ----------
+   «Мои любимые проекты» (.cases__accent) — без анимации, по просьбе Софьи */
 .compare__accent {
   background: linear-gradient(90deg, var(--c-accent), var(--c-glow), var(--c-rose-600), var(--c-accent));
   background-size: 300% 100%;
@@ -265,7 +265,8 @@
 
 /* Рубрика слева: точка мягко пульсирует */
 .m-on .section-head__label::before,
-.m-on .services__demo::before {
+.m-on .services__demo::before,
+.m-on .hero__usp-label::before {
   animation: m-pulse 2.4s ease-out infinite;
 }
 

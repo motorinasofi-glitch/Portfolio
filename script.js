@@ -138,11 +138,15 @@
 
   // 1. Плавный инерционный скролл (библиотека Lenis, те же настройки, что на lessestudio).
   if (typeof Lenis !== 'undefined') {
-    new Lenis({
+    window.lenis = new Lenis({
       lerp: 0.1,        // чем меньше, тем «тягучее» скролл
       smoothWheel: true,
       anchors: true,    // ссылки из меню (#cases, #contact…) тоже едут плавно
-      autoRaf: true
+      autoRaf: true,
+      // Шаги прокрутки из motion.js могут забрать жест колеса себе (вернут false)
+      virtualScroll: function (d) {
+        return window.mScrollGate ? window.mScrollGate(d.event, d.deltaY) !== false : true;
+      }
     });
   }
 
@@ -190,6 +194,7 @@
   }
 
   document.querySelectorAll(SPLIT).forEach(function (el) {
+    if (el.closest('.cases__head')) return;   // «Мои любимые проекты» — без анимации
     el.setAttribute('data-split', '');
     splitWords(el);
   });
@@ -210,7 +215,7 @@
       entry.target.classList.add('is-visible');
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+  }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });   // запускаем чуть раньше, чем блок дошёл до экрана
 
   document.querySelectorAll('[data-split], [data-reveal]').forEach(function (el) {
     observer.observe(el);

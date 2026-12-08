@@ -33,6 +33,7 @@ const SECTIONS = {
       { key: 'photo_alt', label: 'Описание фото', type: 'text' },
       { key: 'caption', label: 'Приветствие', type: 'textarea', hint: 'Перенос строки = <br>' },
       { key: 'title', label: 'Подзаголовок', type: 'textarea' },
+      { key: 'usp', label: 'Плашки-УТП под заголовком (1–3 коротких фразы)', type: 'tags' },
       { key: 'button', label: 'Текст кнопки', type: 'text' },
     ],
   },

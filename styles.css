@@ -245,6 +245,80 @@ a.lang__opt:hover {
   text-align: center;
 }
 
+/* УТП под заголовком: полоса фактов, как у сайтов бизнеса.
+   Одна стеклянная плашка, внутри ячейки через тонкий разделитель:
+   сверху подпись с розовой точкой, снизу крупное значение */
+.hero__usp {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: calc(var(--space-16) - var(--space-32)) 0 0; /* ближе к заголовку, чем кнопка */
+  padding: 0;
+  list-style: none;
+  border-radius: var(--plate-radius);
+  background: var(--plate-pill-bg);
+  -webkit-backdrop-filter: blur(var(--plate-blur));
+  backdrop-filter: blur(var(--plate-blur));
+  letter-spacing: var(--ls-text);
+}
+
+.hero__usp li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-24);
+  text-align: center;
+}
+
+.hero__usp li + li {
+  border-left: 1px solid var(--hero-usp-line);
+}
+
+.hero__usp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--c-rose-200);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+
+.hero__usp-label::before {
+  content: "";
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+.hero__usp-value {
+  color: var(--c-light);
+  font-size: var(--fs-btn);
+  line-height: var(--lh-body);
+}
+
+/* Телефон: ячейки друг под другом, разделитель сверху */
+@media (max-width: 640px) {
+  .hero__usp {
+    grid-auto-flow: row;
+    width: 100%;
+  }
+
+  .hero__usp li + li {
+    border-left: 0;
+    border-top: 1px solid var(--hero-usp-line);
+  }
+}
+
+/* Кнопка первого экрана растягивается под текст («Получить демо за 24 часа»), но не уже макета */
+.hero__txt .btn {
+  width: auto;
+  min-width: var(--btn-width);
+  white-space: nowrap;
+}
+
 /* Кнопка (Figma btn 2644:3020) */
 .btn {
   display: inline-flex;

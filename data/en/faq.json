@@ -1,8 +1,8 @@
 {
   "label": "faq",
   "title": "Answers up front",
-  "cta_text": "",
-  "cta_button": "",
+  "cta_text": "Still have questions?\nMessage me — I will answer and suggest where to start.",
+  "cta_button": "Ask a question",
   "list": [
     {
       "question": "How many revisions are included?",
@@ -18,11 +18,39 @@
     },
     {
       "question": "What do you need from me?",
-      "answer": "[For example: fill in a brief, send your logo and photos, answer questions along the way]"
+      "answer": "A short brief, your logo, photos and copy if you already have them, and timely approval of each stage. If something is missing, I will tell you what to prepare."
     },
     {
       "question": "How long does it take?",
-      "answer": "[Typical timelines by site type]. If anything shifts, I let you know in advance."
+      "answer": "A landing page takes 3–5 days, a multi-page site 5–7 days, an online store depends on the number of products. You see the first demo within 24 hours. The clock starts once I have the materials, provided each stage is approved within a day."
+    },
+    {
+      "question": "Why so fast? Does quality suffer?",
+      "answer": "I do everything myself: research, structure, design, build and launch. Nothing waits in a queue between three specialists. I also use modern AI tools for the technical part — that saves time on routine, not on thinking through your site."
+    },
+    {
+      "question": "What do you build sites with?",
+      "answer": "Tilda or custom code with its own admin panel — we choose together for your task. Either way, you can edit text and photos yourself after launch."
+    },
+    {
+      "question": "What if I already have a Tilda site?",
+      "answer": "I can improve it right there or move it to code if you want to drop the subscription and the builder's limits."
+    },
+    {
+      "question": "What is the 24-hour demo?",
+      "answer": "A live version of your site based on the brief that you can open via a link on your phone or computer. You see the style and structure straight away and can adjust the direction at the start, not a week later."
+    },
+    {
+      "question": "How does payment work?",
+      "answer": "I work with a 50% prepayment, the rest after handover. A contract is available."
+    },
+    {
+      "question": "Who buys the domain and hosting?",
+      "answer": "I will help you choose and buy a domain and connect the site to it. Tilda hosting is included in its plan; a coded site can be hosted for free or on your own hosting."
+    },
+    {
+      "question": "What happens after launch?",
+      "answer": "For one month I fix any bugs for free. New sections and changes are by agreement."
     }
   ]
 }
