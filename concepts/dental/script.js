@@ -42,6 +42,28 @@
     if (e.target.tagName === 'A') { burger.click(); }
   });
 
+  /* ---------- h2 по словам ---------- */
+  document.querySelectorAll('.h2').forEach(function (h) {
+    var i = 0;
+    [].slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'); w.className = 'wd';
+          w.innerHTML = '<span style="--i:' + (i++) + '">' + part + '</span>';
+          frag.appendChild(w);
+        });
+        h.replaceChild(frag, n);
+      } else {
+        var w2 = document.createElement('span'); w2.className = 'wd';
+        var inner = document.createElement('span'); inner.style.setProperty('--i', i++);
+        h.replaceChild(w2, n); inner.appendChild(n); w2.appendChild(inner);
+      }
+    });
+  });
+
   /* ---------- Появление блоков ---------- */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
@@ -104,6 +126,12 @@
   var steps = [].slice.call(document.querySelectorAll('.step'));
   var meter = document.querySelector('.visit__meter-num');
 
+  /* ---------- Рисунок и панель записи ---------- */
+  var lineart = document.querySelector('.lineart');
+  var visit = document.querySelector('.visit');
+  var dock = document.querySelector('.dock');
+  var darkZones = [].slice.call(document.querySelectorAll('.services, .shade, .book, .footer'));
+
   /* ---------- Главный цикл скролла ---------- */
   var heroMedia = document.querySelector('[data-expand]');
   var heroFrame = document.querySelector('.hero__frame');
@@ -144,6 +172,19 @@
     steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < vh * .55) active = i; });
     steps.forEach(function (s, i) { s.classList.toggle('is-active', i === active); });
     if (meter) meter.textContent = '0' + (active + 1);
+
+    // линейный рисунок рисуется, пока листаем «Первый визит»
+    if (lineart) {
+      var vr = visit.getBoundingClientRect();
+      lineart.style.setProperty('--draw', reduce ? 1 : clamp((vh * .8 - vr.top) / (vr.height * .7), 0, 1).toFixed(4));
+    }
+
+    // панель записи: появляется после первого экрана, прячется на форме
+    var book = document.querySelector('#book').getBoundingClientRect();
+    dock.classList.toggle('is-on', y > vh * .9 && book.top > vh * .6);
+    var dy = vh - 50, dark = false;
+    darkZones.forEach(function (z) { var zr = z.getBoundingClientRect(); if (zr.top < dy && zr.bottom > dy) dark = true; });
+    dock.classList.toggle('on-dark', dark);
 
     ticking = false;
   }

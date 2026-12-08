@@ -19,6 +19,7 @@
   <div class="loader__count"><span class="loader__num">0</span>%</div>
 </div>
 
+<div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
 <header class="header">
@@ -50,7 +51,7 @@
     <div class="hero__top wrap">
       <p class="eyebrow"><span class="dot"></span>Эстетическая стоматология · Белград</p>
       <h1 class="hero__title">
-        <span class="line"><span>Улыбка,</span></span>
+        <span class="line"><span>Улыбка, <span class="pill-img" aria-hidden="true"><img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?w=400&q=70&auto=format&fit=crop" alt=""></span></span></span>
         <span class="line"><span>которую <em>хочется</em></span></span>
         <span class="line"><span>показывать</span></span>
       </h1>
@@ -186,6 +187,11 @@
       <div class="visit__sticky">
         <p class="tag">Первый визит</p>
         <h2 class="h2">Час, после которого <em>всё понятно</em></h2>
+        <svg class="lineart" viewBox="0 0 200 250" aria-hidden="true">
+          <path pathLength="1" d="M60 22 C30 22 14 46 19 82 C23 112 38 128 44 162 C50 202 56 232 71 232 C85 232 82 192 90 172 C94 162 106 162 110 172 C118 192 115 232 129 232 C144 232 150 202 156 162 C162 128 177 112 181 82 C186 46 170 22 140 22 C122 22 112 32 100 32 C88 32 78 22 60 22 Z"/>
+          <path pathLength="1" d="M58 52 C50 64 49 82 55 96"/>
+          <path pathLength="1" d="M168 18 v18 M159 27 h18 M28 200 v12 M22 206 h12"/>
+        </svg>
         <div class="visit__meter"><span class="visit__meter-num">01</span><span class="visit__meter-of">/ 04</span></div>
       </div>
       <ol class="steps">
@@ -235,6 +241,13 @@
     </div>
   </div>
 </footer>
+
+<div class="dock" role="complementary" aria-label="Быстрая запись">
+  <span class="dock__mark">É</span>
+  <span class="dock__txt"><small>Онлайн-запись</small>Ответим за 15 минут</span>
+  <a class="dock__up" href="#top" aria-label="Наверх">↑</a>
+  <a class="btn btn--dark btn--sm dock__btn" href="#book" data-cursor="Запись"><span>Записаться</span><i class="btn__arrow">↗</i></a>
+</div>
 
 <script src="script.js"></script>
 </body>
