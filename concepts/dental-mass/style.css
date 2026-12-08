@@ -1,4 +1,4 @@
-/* «Опора» — массовая версия концепта стоматологии.
+/* MK Clinic (концепт редизайна) — массовая версия концепта стоматологии.
    Аудитория: 45–70 лет, небольшой город, сложный случай, решают вместе с детьми.
    Принципы: крупно, контрастно, одна главная кнопка, цена и врач на виду, без стоковых улыбок. */
 :root {
@@ -301,7 +301,7 @@ section { scroll-margin-top: 90px; }
 /* ── Приёмы из референсов (гид, раздел 0) ── */
 /* ZemsClinic: огромное бледное слово-водяной знак за первым экраном */
 .hero { position: relative; overflow: hidden; }
-.hero::before { content: 'опора'; position: absolute; left: 50%; bottom: -.18em; transform: translateX(-50%); font: 200 clamp(9rem, 26vw, 24rem)/1 var(--f-head); letter-spacing: -.06em; color: var(--c-ink); opacity: .045; white-space: nowrap; pointer-events: none; z-index: 0; }
+.hero::before { content: 'mk clinic'; position: absolute; left: 50%; bottom: -.18em; transform: translateX(-50%); font: 200 clamp(9rem, 26vw, 24rem)/1 var(--f-head); letter-spacing: -.06em; color: var(--c-ink); opacity: .045; white-space: nowrap; pointer-events: none; z-index: 0; }
 .hero > * { position: relative; z-index: 1; }
 /* ZemsClinic: бледный заголовок-подложка над таблицей цен */
 .ghost { margin: -.1em 0 .1em; font: 200 clamp(3rem, 9vw, 8rem)/.9 var(--f-head); letter-spacing: -.055em; color: var(--c-ink); opacity: .07; white-space: nowrap; pointer-events: none; user-select: none; }

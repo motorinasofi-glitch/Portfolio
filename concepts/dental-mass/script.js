@@ -1,4 +1,4 @@
-/* «Опора» — сдержанные анимации для массовой аудитории. Без библиотек. */
+/* MK Clinic — сдержанные анимации для массовой аудитории. Без библиотек. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
