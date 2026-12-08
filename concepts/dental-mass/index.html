@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>«Опора» — центр имплантации · концепт</title>
+  <meta name="description" content="Концепт сайта центра имплантации для широкой аудитории небольшого города. Дизайн и разработка: Софья Моторина.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="#top" aria-label="Опора, наверх"><span class="logo__mark" aria-hidden="true"></span><span>Опора<small>центр имплантации</small></span></a>
+    <span class="header__addr">пр. Победы, 00 · ежедневно 9–21</span>
+    <a class="phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+    <a class="btn btn--wa btn--sm" href="#" aria-label="Написать в WhatsApp"><span class="wa-ico" aria-hidden="true"></span><span class="hide-s">WhatsApp</span></a>
+    <a class="btn btn--main btn--sm" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="kicker">Имплантация в сложных случаях</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Вернём зубы,</span></span>
+          <span class="line"><span>даже если вам</span></span>
+          <span class="line"><span><mark>уже отказали</mark></span></span>
+        </h1>
+        <p class="hero__sub">Сначала КТ и разбор вашего случая. Потом варианты лечения и смета на руки — до начала лечения, без доплат по ходу.</p>
+        <div class="hero__btns">
+          <a class="btn btn--main btn--lg" href="#book">Записаться на консультацию и КТ</a>
+          <a class="btn btn--ghost btn--lg" href="#">Спросить в WhatsApp</a>
+        </div>
+        <ul class="facts">
+          <li><b>КТ</b><span>свой томограф, снимок в день консультации</span></li>
+          <li><b>1 день</b><span>зубы с немедленной нагрузкой, если позволяет кость</span></li>
+          <li><b>Смета</b><span>фиксируем в договоре до начала лечения</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__media">
+        <div class="scan">
+          <img src="https://images.unsplash.com/photo-1777444969135-caf869407707?w=1400&q=80&auto=format&fit=crop" alt="Врач изучает рентгеновские снимки" fetchpriority="high">
+          <div class="scan__beam" aria-hidden="true"></div>
+          <div class="scan__grid" aria-hidden="true"></div>
+          <span class="scan__lbl">КТ · разбор случая</span>
+        </div>
+        <div class="estimate" aria-label="Пример сметы">
+          <p class="estimate__head">Ваша смета <span>до начала лечения</span></p>
+          <ul class="estimate__rows">
+            <li><span>КТ и консультация</span><b>2 500 ₽</b></li>
+            <li><span>Имплант, система по выбору</span><b>от 30 000 ₽</b></li>
+            <li><span>Абатмент и коронка</span><b>по плану</b></li>
+          </ul>
+          <p class="estimate__foot"><i class="tick" aria-hidden="true"></i>Сумма в договоре. Без доплат по ходу</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap"><p class="warn">Имеются противопоказания. Необходима консультация специалиста.</p></div>
+  </section>
+
+  <!-- 2. Хирург -->
+  <section class="surgeon">
+    <div class="wrap surgeon__grid">
+      <div class="surgeon__photo">
+        <img src="https://images.unsplash.com/photo-1777793389944-f7165259a05c?w=1000&q=80&auto=format&fit=crop" alt="Врач показывает модель зуба" loading="lazy">
+        <span class="surgeon__badge"><b>[N]</b> отзывов<br>на ПроДокторов</span>
+      </div>
+      <div class="surgeon__copy">
+        <p class="kicker">Кто будет лечить</p>
+        <h2 class="h2">Хирург-имплантолог, к которому едут из соседних городов</h2>
+        <p class="surgeon__name">[Имя Фамилия]</p>
+        <p class="muted">Челюстно-лицевой хирург. Берёт случаи, где не хватает кости, стоит съёмный протез или уже отказали в другой клинике.</p>
+        <ul class="ticks">
+          <li>Сам смотрит КТ и объясняет варианты простыми словами</li>
+          <li>Заранее говорит о сложностях и не обещает невозможного</li>
+          <li>Ведёт пациента после операции на контрольных осмотрах</li>
+        </ul>
+        <div class="row">
+          <a class="btn btn--main" href="#book">Записаться к хирургу</a>
+          <a class="link" href="#reviews">Читать отзывы →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Зубы за один день -->
+  <section class="day" id="day">
+    <div class="wrap day__grid">
+      <div class="day__clock" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="day__track"/><circle cx="100" cy="100" r="88" class="day__arc" pathLength="1"/></svg>
+        <div class="day__num"><b data-count="24">0</b><span>часа</span></div>
+      </div>
+      <div class="day__copy">
+        <p class="kicker kicker--light">Самый частый вопрос</p>
+        <h2 class="h2">Зубы за один день — это не сказки</h2>
+        <p>Импланты с немедленной нагрузкой: в день операции ставим временные несъёмные зубы. Месяцами ходить без зубов не придётся.</p>
+        <ol class="day__steps">
+          <li><b>Утро</b>КТ и план, если ещё не сделаны</li>
+          <li><b>День</b>Установка имплантов под анестезией</li>
+          <li><b>Вечер</b>Временные несъёмные зубы на имплантах</li>
+        </ol>
+        <p class="day__honest">Подходит не всем. Можно ли в вашем случае — врач скажет по КТ в день консультации.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Второе мнение -->
+  <section class="second wrap">
+    <div class="second__card">
+      <div>
+        <p class="kicker">Второе мнение</p>
+        <h2 class="h2">Сказали «наращивать кость полтора года»?</h2>
+        <p class="muted">Приходите со своим КТ и заключениями из других клиник. Хирург разберёт их и объяснит, какие есть варианты именно у вас.</p>
+      </div>
+      <div class="second__list">
+        <div class="doc-chip">КТ из другой клиники</div>
+        <div class="doc-chip">План лечения и смета</div>
+        <div class="doc-chip">Заключение врача</div>
+        <a class="btn btn--main" href="#book">Записаться на второе мнение</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Цены и смета -->
+  <section class="prices wrap" id="prices">
+    <p class="kicker">Цены</p>
+    <h2 class="h2">Цены без звёздочек</h2>
+    <div class="ptable">
+      <div class="prow prow--head"><span>Система имплантов</span><span>Страна</span><b>Имплант, от</b></div>
+      <div class="prow"><span>Эконом-класс</span><span>[страна]</span><b>30 000 ₽</b></div>
+      <div class="prow"><span>Средний класс</span><span>[страна]</span><b>42 000 ₽</b></div>
+      <div class="prow"><span>Премиум</span><span>[страна]</span><b>58 000 ₽</b></div>
+      <div class="prow"><span>КТ одной челюсти</span><span>—</span><b>2 500 ₽</b></div>
+    </div>
+    <div class="note">
+      <p><b>Итоговую смету врач называет после КТ, до начала лечения.</b> В ней всё: имплант, абатмент, коронка, приёмы. Сумма фиксируется в договоре.</p>
+      <a class="btn btn--dark" href="#book">Узнать свою смету</a>
+    </div>
+    <p class="warn warn--inline">Имеются противопоказания. Необходима консультация специалиста.</p>
+  </section>
+
+  <!-- 6. План лечения -->
+  <section class="plan">
+    <div class="wrap">
+      <p class="kicker">План лечения</p>
+      <h2 class="h2">Что вас ждёт: два пути</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="p1">Классическая имплантация</button>
+        <button role="tab" aria-selected="false" data-tab="p2">Немедленная нагрузка</button>
+      </div>
+      <ol class="steps" id="p1">
+        <li><span>1</span><b>Консультация и КТ</b><p>Смотрим кость, обсуждаем варианты, отдаём смету на руки.</p></li>
+        <li><span>2</span><b>Установка импланта</b><p>Под анестезией. Врач рассказывает, что делает, на каждом шаге.</p></li>
+        <li><span>3</span><b>Приживление</b><p>Имплант срастается с костью. Сроки — в вашем плане лечения.</p></li>
+        <li><span>4</span><b>Коронка</b><p>Ставим постоянный зуб. Жуёте на обеих сторонах.</p></li>
+      </ol>
+      <ol class="steps" id="p2" hidden>
+        <li><span>1</span><b>Консультация и КТ</b><p>Врач решает, подходит ли немедленная нагрузка.</p></li>
+        <li><span>2</span><b>Импланты и временные зубы</b><p>В один день: операция и несъёмный временный протез.</p></li>
+        <li><span>3</span><b>Постоянные зубы</b><p>После приживления меняем временные на постоянные.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Больно ли -->
+  <section class="fear wrap">
+    <div class="fear__card">
+      <h2 class="h2">Больно ли? И что, если очень страшно</h2>
+      <div class="fear__grid">
+        <p><b>Анестезия.</b> Сначала гель, потом укол, который почти не чувствуется. Во время операции не больно.</p>
+        <p><b>Всё объясняем заранее.</b> Врач рассказывает каждый шаг до того, как его сделать. Без осуждения, даже если тянули годами.</p>
+        <p><b>Седация.</b> Для тех, кому совсем страшно: лечение в состоянии полусна.</p>
+      </div>
+      <a class="btn btn--wa" href="#"><span class="wa-ico" aria-hidden="true"></span>Спросить врача в WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- 8. Для мамы или папы -->
+  <section class="family wrap">
+    <div class="family__copy">
+      <p class="kicker">Для родственников</p>
+      <h2 class="h2">Выбираете клинику для мамы или папы?</h2>
+      <ul class="ticks">
+        <li>Приходите на консультацию вместе</li>
+        <li>Врач учтёт общее здоровье, хронические болезни и лекарства</li>
+        <li>План и смету отдаём на руки, чтобы спокойно обсудить дома</li>
+      </ul>
+      <a class="btn btn--main" href="#book">Записать маму или папу</a>
+    </div>
+    <div class="family__img"><img src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?w=1000&q=80&auto=format&fit=crop" alt="Зона ожидания в клинике" loading="lazy"></div>
+  </section>
+
+  <!-- 9. Отзывы -->
+  <section class="reviews wrap" id="reviews">
+    <div class="rev">
+      <div class="rev__score"><b>[4,9]</b><span class="stars" aria-hidden="true">★★★★★</span><small>[N] отзывов на ПроДокторов</small></div>
+      <div class="rev__ph"><p>Здесь три настоящих отзыва про сложные случаи и «зубы за день» — с датой и ссылкой на ПроДокторов.</p><p class="muted">Придуманные отзывы не используем.</p></div>
+    </div>
+  </section>
+
+  <!-- 10. Гарантия -->
+  <section class="guar wrap">
+    <h2 class="h2">Если что-то беспокоит после операции</h2>
+    <div class="guar__grid">
+      <div><b>Гарантия в договоре</b><p>Срок и условия прописаны на бумаге, а не на словах.</p></div>
+      <div><b>Контрольные осмотры</b><p>Врач сам приглашает на осмотры после операции.</p></div>
+      <div><b>На связи</b><p>Отёк или боль — пишите в WhatsApp, врач ответит и при необходимости примет вне очереди.</p></div>
+    </div>
+  </section>
+
+  <!-- 11. Клиника и КТ -->
+  <section class="clinic wrap" id="contacts">
+    <div class="clinic__info">
+      <p class="kicker">Не нужно ехать в Москву</p>
+      <h2 class="h2">КТ, план и операция — в одной клинике рядом с домом</h2>
+      <p><b>пр. Победы, 00</b><br>Ежедневно 9:00–21:00 · парковка у входа</p>
+      <a class="btn btn--dark" href="#">Построить маршрут</a>
+    </div>
+    <div class="map" aria-label="Здесь будет карта"><div class="map__pin"></div><span class="map__lbl">Здесь будет Яндекс Карта</span></div>
+  </section>
+
+  <!-- 12. Вопросы -->
+  <section class="faq wrap">
+    <h2 class="h2">Частые вопросы</h2>
+    <details class="acc"><summary>Хватит ли у меня кости?</summary><p>Это видно только на КТ. Даже при нехватке кости часто есть варианты без долгого наращивания — врач скажет в день консультации.</p></details>
+    <details class="acc"><summary>Мне можно, если есть диабет или давление?</summary><p>Часто да, но решение принимает врач после осмотра и анализов. Возьмите на консультацию список лекарств.</p></details>
+    <details class="acc"><summary>Сколько раз нужно приходить?</summary><p>Зависит от пути лечения. Количество визитов и сроки будут в вашем плане лечения.</p></details>
+    <details class="acc"><summary>Можно оплачивать частями?</summary><p>Условия оплаты обсуждаем на консультации. Налоговый вычет можно оформить — дадим документы.</p></details>
+  </section>
+
+  <!-- 13. Запись -->
+  <section class="book" id="book">
+    <div class="wrap book__grid">
+      <div>
+        <h2 class="book__title">Запишитесь на консультацию и КТ</h2>
+        <ol class="book__what">
+          <li>Делаем КТ прямо в клинике</li>
+          <li>Хирург разбирает снимок вместе с вами</li>
+          <li>Получаете варианты лечения и смету на руки</li>
+        </ol>
+      </div>
+      <form class="form" onsubmit="event.preventDefault(); this.classList.add('is-sent');">
+        <input type="text" placeholder="Как вас зовут" required aria-label="Как вас зовут">
+        <input type="tel" placeholder="Телефон" required aria-label="Телефон">
+        <select aria-label="Удобное время"><option>Удобное время звонка</option><option>Утром</option><option>Днём</option><option>Вечером</option></select>
+        <label class="check"><input type="checkbox"> У меня есть КТ или заключение другой клиники</label>
+        <button class="btn btn--main btn--lg" type="submit">Записаться</button>
+        <small>Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных</small>
+        <p class="form__ok">Спасибо! Это концепт, поэтому заявка никуда не ушла.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn warn--dark">Имеются противопоказания. Необходима консультация специалиста.</p>
+    <div class="footer__row">
+      <span>Концепт сайта. Клиника, цены и данные вымышлены. Лицензия: [номер]. Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      <span>Дизайн и разработка: <a href="../../index.html">Софья Моторина</a></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Быстрые действия">
+  <a href="tel:+70000000000">Позвонить</a>
+  <a href="#">WhatsApp</a>
+  <a class="mbar__main" href="#book">Записаться</a>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
