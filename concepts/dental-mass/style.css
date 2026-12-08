@@ -297,3 +297,19 @@ section { scroll-margin-top: 90px; }
   .line > span, .estimate__rows li, .estimate__foot, .rv, .steps li { opacity: 1 !important; transform: none !important; }
   .day__arc { stroke-dashoffset: 0; }
 }
+
+/* ── Приёмы из референсов (гид, раздел 0) ── */
+/* ZemsClinic: огромное бледное слово-водяной знак за первым экраном */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: 'опора'; position: absolute; left: 50%; bottom: -.18em; transform: translateX(-50%); font: 200 clamp(9rem, 26vw, 24rem)/1 var(--f-head); letter-spacing: -.06em; color: var(--c-ink); opacity: .045; white-space: nowrap; pointer-events: none; z-index: 0; }
+.hero > * { position: relative; z-index: 1; }
+/* ZemsClinic: бледный заголовок-подложка над таблицей цен */
+.ghost { margin: -.1em 0 .1em; font: 200 clamp(3rem, 9vw, 8rem)/.9 var(--f-head); letter-spacing: -.055em; color: var(--c-ink); opacity: .07; white-space: nowrap; pointer-events: none; user-select: none; }
+/* ZemsClinic: главная кнопка с одним «срезанным» углом и стрелкой */
+.btn--main { border-radius: 16px 4px 16px 16px; position: relative; }
+.btn--main::after { content: '↗'; font-size: .95em; line-height: 1; margin-left: 2px; transition: transform .3s var(--ease); }
+.btn--main:hover::after { transform: translate(2px, -2px); }
+/* Dragonfly / Co Projects: разделы пронумерованы «01 —» */
+main { counter-reset: sec; }
+main section:not(.hero) .kicker { counter-increment: sec; }
+main section:not(.hero) .kicker::before { content: counter(sec, decimal-leading-zero) ' — '; opacity: .6; }
