@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Émail — эстетическая стоматология · концепт</title>
+  <meta name="description" content="Концепт сайта клиники эстетической стоматологии. Дизайн и разработка: Софья Моторина.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Прелоадер -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__word"><span>É</span><span>m</span><span>a</span><span>i</span><span>l</span></div>
+  <div class="loader__count"><span class="loader__num">0</span>%</div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<header class="header">
+  <a class="logo" href="#top" aria-label="Émail, наверх">Émail<sup>®</sup></a>
+  <nav class="nav" aria-label="Меню">
+    <a href="#services">Услуги</a>
+    <a href="#shade">Оттенок</a>
+    <a href="#space">Клиника</a>
+    <a href="#visit">Первый визит</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <a class="btn btn--ghost btn--sm magnetic" href="#book" data-cursor="Запись">Записаться</a>
+  <button class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="mnav" hidden>
+  <a href="#services">Услуги</a>
+  <a href="#shade">Оттенок</a>
+  <a href="#space">Клиника</a>
+  <a href="#visit">Первый визит</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#book">Записаться</a>
+</div>
+
+<main id="top">
+
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <div class="hero__top wrap">
+      <p class="eyebrow"><span class="dot"></span>Эстетическая стоматология · Белград</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Улыбка,</span></span>
+        <span class="line"><span>которую <em>хочется</em></span></span>
+        <span class="line"><span>показывать</span></span>
+      </h1>
+      <div class="hero__side">
+        <p>Лечим, восстанавливаем и делаем красиво. Сначала план и цена, потом лечение, без сюрпризов в счёте.</p>
+        <div class="hero__btns">
+          <a class="btn btn--dark magnetic" href="#book" data-cursor="Запись"><span>Записаться на консультацию</span><i class="btn__arrow">→</i></a>
+          <a class="btn btn--corners" href="#services"><span>Услуги и цены</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__media" data-expand>
+      <div class="hero__frame">
+        <img src="https://images.unsplash.com/photo-1663182234283-28941e7612da?w=2000&q=80&auto=format&fit=crop" alt="Крупный план улыбки" class="hero__img" fetchpriority="high">
+        <div class="hero__badge">
+          <span class="hero__badge-ring">
+            <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">Émail · Эмаль · Émail · Эмаль · </textPath></text></svg>
+          </span>
+          <span class="hero__badge-mark">É</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Виниры</span><i>✦</i><span>Имплантация</span><i>✦</i><span>Элайнеры</span><i>✦</i><span>Отбеливание</span><i>✦</i><span>Лечение под микроскопом</span><i>✦</i><span>Детская стоматология</span><i>✦</i>
+        <span>Виниры</span><i>✦</i><span>Имплантация</span><i>✦</i><span>Элайнеры</span><i>✦</i><span>Отбеливание</span><i>✦</i><span>Лечение под микроскопом</span><i>✦</i><span>Детская стоматология</span><i>✦</i>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Манифест: слова проявляются на скролле -->
+  <section class="manifest wrap">
+    <p class="tag">О клинике</p>
+    <p class="manifest__text" data-words>Мы не продаём «голливудскую улыбку». Мы смотрим на лицо, прикус и привычки и предлагаем ровно то, что нужно вам. Иногда это шесть виниров. Иногда одна пломба и честное «пока ничего не трогаем».</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat__num" data-count="12" data-suffix="+">0</div>
+        <p>лет практики у главного врача</p>
+      </div>
+      <div class="stat">
+        <div class="stat__num" data-count="4800" data-suffix="+">0</div>
+        <p>пациентов, которые вернулись к нам снова</p>
+      </div>
+      <div class="stat">
+        <div class="stat__num" data-count="5" data-suffix=" лет">0</div>
+        <p>гарантия на импланты и коронки</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Услуги: горизонтальный скролл -->
+  <section class="services" id="services">
+    <div class="services__pin">
+      <div class="services__head wrap">
+        <p class="tag">Услуги</p>
+        <h2 class="h2">Что мы делаем <em>лучше всего</em></h2>
+        <div class="services__progress"><span></span></div>
+      </div>
+      <div class="services__track">
+        <article class="card" data-cursor="Подробнее">
+          <div class="card__img"><img src="https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?w=1000&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+          <div class="card__body"><span class="card__n">01</span><h3>Виниры</h3><p>Керамика ручной работы. Сначала примеряете будущую улыбку на макете, потом решаете.</p><span class="card__price">от 450 €</span></div>
+        </article>
+        <article class="card" data-cursor="Подробнее">
+          <div class="card__img"><img src="https://images.unsplash.com/photo-1777793389944-f7165259a05c?w=1000&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+          <div class="card__body"><span class="card__n">02</span><h3>Имплантация</h3><p>Один визит на установку, цифровой шаблон для точности, временный зуб в тот же день.</p><span class="card__price">от 690 €</span></div>
+        </article>
+        <article class="card" data-cursor="Подробнее">
+          <div class="card__img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1000&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+          <div class="card__body"><span class="card__n">03</span><h3>Элайнеры</h3><p>Прозрачные капы вместо брекетов. Покажем 3D-модель результата до старта.</p><span class="card__price">от 1 900 €</span></div>
+        </article>
+        <article class="card" data-cursor="Подробнее">
+          <div class="card__img"><img src="https://images.unsplash.com/photo-1777444969135-caf869407707?w=1000&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+          <div class="card__body"><span class="card__n">04</span><h3>Лечение под микроскопом</h3><p>Каналы и сложные пломбы с увеличением в 25 раз. Сохраняем зуб там, где другие удаляют.</p><span class="card__price">от 120 €</span></div>
+        </article>
+        <article class="card" data-cursor="Подробнее">
+          <div class="card__img"><img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?w=1000&q=80&auto=format&fit=crop" alt="" loading="lazy"></div>
+          <div class="card__body"><span class="card__n">05</span><h3>Отбеливание</h3><p>Профессиональное, в кресле, за 90 минут. Без чувствительности на следующий день.</p><span class="card__price">от 250 €</span></div>
+        </article>
+        <div class="card card--cta">
+          <p>Не знаете, что вам нужно?</p>
+          <a class="btn btn--light magnetic" href="#book" data-cursor="Запись"><span>Начать с консультации</span><i class="btn__arrow">→</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Интерактив: подбор оттенка -->
+  <section class="shade" id="shade">
+    <div class="wrap shade__grid">
+      <div class="shade__copy">
+        <p class="tag tag--light">Попробуйте сами</p>
+        <h2 class="h2">Какой оттенок <em>ваш?</em></h2>
+        <p class="shade__lead">Самый белый не значит самый красивый. Подвиньте ползунок: естественный оттенок подбирают по цвету кожи и белков глаз, а не по шкале «белее белого».</p>
+        <div class="shade__scale" role="radiogroup" aria-label="Шкала оттенков">
+          <button role="radio" data-shade="0" aria-checked="false"><i style="--c:#e6d3a8"></i>A3</button>
+          <button role="radio" data-shade="1" aria-checked="false"><i style="--c:#eee0bd"></i>A2</button>
+          <button role="radio" data-shade="2" aria-checked="true"><i style="--c:#f4ead1"></i>A1</button>
+          <button role="radio" data-shade="3" aria-checked="false"><i style="--c:#f8f2e4"></i>B1</button>
+          <button role="radio" data-shade="4" aria-checked="false"><i style="--c:#fdfbf6"></i>BL1</button>
+        </div>
+        <p class="shade__hint" aria-live="polite">A1 — естественный светлый. Так выглядит большинство здоровых улыбок.</p>
+      </div>
+      <div class="shade__view" data-cursor="Тяни">
+        <img src="https://images.unsplash.com/photo-1663182234283-28941e7612da?w=1400&q=80&auto=format&fit=crop" alt="Улыбка до" class="shade__img shade__img--base">
+        <div class="shade__after"><img src="https://images.unsplash.com/photo-1663182234283-28941e7612da?w=1400&q=80&auto=format&fit=crop" alt="" class="shade__img shade__img--tone"></div>
+        <div class="shade__handle"><span>⟷</span></div>
+        <span class="shade__lbl shade__lbl--l">Было</span><span class="shade__lbl shade__lbl--r">Оттенок <b>A1</b></span>
+        <input type="range" min="0" max="100" value="50" class="shade__range" aria-label="Сравнить до и после">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Пространство: список с всплывающими фото -->
+  <section class="space wrap" id="space">
+    <p class="tag">Клиника</p>
+    <h2 class="h2">Здесь <em>не пахнет</em> стоматологией</h2>
+    <ul class="hoverlist">
+      <li data-img="https://images.unsplash.com/photo-1762625570087-6d98fca29531?w=900&q=80&auto=format&fit=crop"><span class="hoverlist__n">01</span><span class="hoverlist__t">Лаунж вместо очереди</span><span class="hoverlist__d">Кофе, тишина, никто не ждёт дольше 10 минут</span></li>
+      <li data-img="https://images.unsplash.com/photo-1704455306251-b4634215d98f?w=900&q=80&auto=format&fit=crop"><span class="hoverlist__n">02</span><span class="hoverlist__t">Кабинеты с окнами</span><span class="hoverlist__d">Дневной свет и потолочный экран с сериалом</span></li>
+      <li data-img="https://images.unsplash.com/photo-1777444969135-caf869407707?w=900&q=80&auto=format&fit=crop"><span class="hoverlist__n">03</span><span class="hoverlist__t">Диагностика на месте</span><span class="hoverlist__d">3D-снимок за 15 секунд, не нужно ехать в центр</span></li>
+      <li data-img="https://images.unsplash.com/photo-1704455306925-1401c3012117?w=900&q=80&auto=format&fit=crop"><span class="hoverlist__n">04</span><span class="hoverlist__t">Своя лаборатория</span><span class="hoverlist__d">Коронки и виниры делают этажом ниже</span></li>
+    </ul>
+    <div class="hoverlist__float" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- 6. Первый визит: липкие шаги -->
+  <section class="visit" id="visit">
+    <div class="wrap visit__grid">
+      <div class="visit__sticky">
+        <p class="tag">Первый визит</p>
+        <h2 class="h2">Час, после которого <em>всё понятно</em></h2>
+        <div class="visit__meter"><span class="visit__meter-num">01</span><span class="visit__meter-of">/ 04</span></div>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__time">0–10 мин</span><h3>Знакомство</h3><p>Рассказываете, что беспокоит и чего хочется. Врач слушает, а не сразу открывает рот пациенту.</p></li>
+        <li class="step"><span class="step__time">10–25 мин</span><h3>Диагностика</h3><p>Осмотр, 3D-снимок и фото улыбки. Всё выводим на большой экран и объясняем простыми словами.</p></li>
+        <li class="step"><span class="step__time">25–45 мин</span><h3>План в двух вариантах</h3><p>Оптимальный и бюджетный. С ценой по каждому этапу и сроками. Цена фиксируется в договоре.</p></li>
+        <li class="step"><span class="step__time">45–60 мин</span><h3>Решение за вами</h3><p>Забираете план домой. Никаких «акция только сегодня». Вернётесь, когда будете готовы.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="faq wrap" id="faq">
+    <p class="tag">Вопросы</p>
+    <h2 class="h2">Что обычно <em>спрашивают</em></h2>
+    <div class="acc">
+      <details class="acc__item"><summary>Будет больно?<i></i></summary><div class="acc__body"><p>Нет. Используем компьютерную анестезию: сначала гель, потом тонкая игла, вы её почти не чувствуете. Если нервничаете, скажите, сделаем лечение во сне.</p></div></details>
+      <details class="acc__item"><summary>Сколько стоит консультация?<i></i></summary><div class="acc__body"><p>40 €, включая 3D-снимок. Если начинаете лечение у нас, сумма вычитается из счёта.</p></div></details>
+      <details class="acc__item"><summary>Можно ли сделать всё за один приезд?<i></i></summary><div class="acc__body"><p>Многое да. Лечение, отбеливание и имплант с временной коронкой укладываются в 1–2 дня. Виниры требуют двух визитов с перерывом в неделю.</p></div></details>
+      <details class="acc__item"><summary>Говорите по-русски?<i></i></summary><div class="acc__body"><p>Да, а ещё по-сербски и по-английски. Администратор ответит в Telegram на любом из трёх.</p></div></details>
+    </div>
+  </section>
+
+  <!-- 8. Финальный призыв -->
+  <section class="book" id="book">
+    <div class="book__bg" aria-hidden="true"></div>
+    <div class="wrap book__inner">
+      <p class="tag tag--light">Запись</p>
+      <h2 class="book__title" data-split>Начнём<br>с разговора</h2>
+      <form class="form" onsubmit="event.preventDefault(); this.classList.add('is-sent');">
+        <label class="field"><input type="text" name="name" placeholder=" " required><span>Как вас зовут</span></label>
+        <label class="field"><input type="tel" name="phone" placeholder=" " required><span>Телефон или Telegram</span></label>
+        <button class="btn btn--light magnetic" type="submit" data-cursor="Отправить"><span>Перезвоните мне</span><i class="btn__arrow">→</i></button>
+        <p class="form__ok">Спасибо! Это концепт, поэтому заявка никуда не ушла 🙂</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span class="footer__big">Émail</span>
+    <div class="footer__cols">
+      <p>Концепт сайта. Клиника, цены и цифры вымышлены.</p>
+      <p>Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+      <p>Дизайн и разработка: <a href="../../index.html">Софья Моторина</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
