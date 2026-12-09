@@ -23,10 +23,12 @@
 
 <section class="reel" id="reel">
   <div class="reel__sticky">
-    <video class="reel__video" id="reelVideo" muted playsinline preload="auto" poster="media/bouquet-poster.jpg" aria-hidden="true">
-      <source src="media/bouquet.mp4" type="video/mp4">
-    </video>
-    <img class="reel__still" src="media/bouquet-mobile.jpg" alt="Букет из пионов, роз и эвкалипта, собранный из лепестков">
+    <div class="frames" aria-hidden="true">
+      <img class="frame" data-k="0" src="https://images.unsplash.com/photo-1620384714641-d3d9b4666c5a?w=1800&q=80&auto=format" data-cx="48%" data-cy="45%" alt="">
+      <img class="frame" data-k="1" src="https://images.unsplash.com/photo-1652324122070-f93b5d1a3895?w=2200&q=80&auto=format" data-cx="52%" data-cy="40%" alt="">
+      <img class="frame" data-k="2" src="https://images.unsplash.com/photo-1652324122068-14802bb59e15?w=2200&q=80&auto=format" data-cx="62%" data-cy="42%" alt="">
+    </div>
+    <img class="reel__still" src="https://images.unsplash.com/photo-1652324122070-f93b5d1a3895?w=900&h=1000&fit=crop&q=80&auto=format" alt="Белый пион на тёмном фоне">
     <div class="reel__shade" aria-hidden="true"></div>
 
     <span class="corner corner--tl mono">цветочная мастерская</span>
@@ -36,17 +38,17 @@
     <div class="reel__bar" aria-hidden="true"><i id="bar"></i></div>
 
     <div class="cap is-on" data-cap="0">
-      <p class="mono kick">01 — лепестки</p>
-      <h1 class="title">Букет начинается<br><em>с лепестка</em></h1>
-      <p class="sub">Авторские букеты из сезонных цветов. Листайте, и букет соберётся у вас на глазах.</p>
+      <p class="mono kick">01 — бутон</p>
+      <h1 class="title">Всё начинается<br><em>с бутона</em></h1>
+      <p class="sub">Авторские букеты из сезонных цветов. Листайте, и цветок раскроется у вас на глазах.</p>
     </div>
     <div class="cap" data-cap="1">
-      <p class="mono kick">02 — букет</p>
-      <h2 class="title">Собираем<br><em>вручную</em></h2>
+      <p class="mono kick">02 — цветок</p>
+      <h2 class="title">Раскрываем<br><em>вручную</em></h2>
       <p class="sub">Флорист подбирает цветы под повод и характер человека, которому их подарят.</p>
     </div>
     <div class="cap" data-cap="2">
-      <p class="mono kick">03 — один цветок</p>
+      <p class="mono kick">03 — букет</p>
       <h2 class="title">Каждый букет<br>звучит <em>один раз</em></h2>
       <p class="sub">Собираем из цветов, которые пришли этим утром, поэтому двух одинаковых не бывает.</p>
       <a class="cta" href="#"><span>Собрать свой букет</span><i>→</i></a>
@@ -57,6 +59,7 @@
 <section class="after">
   <p class="mono">Следующие блоки — после «ок» по первому экрану.</p>
   <p class="foot">© 2026 Дизайн и разработка: <a href="../../index.html">Софья Моторина</a>. Все права защищены, копирование запрещено.</p>
+  <p class="foot">Фото: <a href="https://unsplash.com/@lauraadaiphoto">laura adai</a>, <a href="https://unsplash.com/@rachf_">Rachel Fang</a> / Unsplash</p>
 </section>
 
 <script src="reel.js"></script>
