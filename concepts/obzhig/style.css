@@ -33,7 +33,7 @@ img { display: block; }
 .tiles { --cell: clamp(110px, 11.2vw, 172px); --gap: 14px; position: relative; width: calc(var(--cell) * 4 + var(--gap) * 3); height: calc(var(--cell) * 1.22 * 3 + var(--gap) * 2); }
 .tile { position: absolute; left: 0; top: 0; margin: 0; width: var(--cell); height: calc(var(--cell) * 1.22); background: var(--c); overflow: hidden; cursor: grab;
   transform: translate(var(--x), var(--y)) scale(var(--s, 1)); transition: transform .9s var(--pop); will-change: transform; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .6s var(--out); }
+.tile img { color: transparent; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .6s var(--out); }
 .tile:hover img { transform: scale(1.1); }
 .tile:not(.is-shown) { --s: 0; }
 .tile.is-shown { transition: transform .9s var(--pop), opacity .4s; }
