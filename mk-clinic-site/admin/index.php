@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!check_password(ADMIN_LOGIN, (string)($_POST['old'] ?? ''))) flash('Текущий пароль указан неверно.');
         elseif (mb_strlen($p1) < 8) flash('Новый пароль должен быть не короче 8 символов.');
         elseif ($p1 !== $p2) flash('Пароли не совпадают.');
-        else { set_setting('admin_hash', password_hash($p1, PASSWORD_DEFAULT)); flash('Пароль изменён.'); }
+        else { set_setting('admin_hash', password_hash($p1, PASSWORD_DEFAULT)); @unlink(DATA_DIR . '/.ht-first-password.txt'); flash('Пароль изменён.'); }
         header('Location: ?p=settings'); exit;
     }
 }

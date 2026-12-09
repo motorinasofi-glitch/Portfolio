@@ -9,5 +9,6 @@
     <label>Логин<input name="login" autocomplete="username" required autofocus></label>
     <label>Пароль<input name="pass" type="password" autocomplete="current-password" required></label>
     <button class="btn">Войти</button>
+    <?php if (uses_temp_password()): temp_password_hash(); ?><p class="muted small-note">Первый вход: временный пароль лежит в файле <code>data/.ht-first-password.txt</code> — откройте его в файловом менеджере хостинга.</p><?php endif; ?>
   </form>
 </body></html>

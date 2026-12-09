@@ -12,10 +12,21 @@ function is_logged_in(): bool { return !empty($_SESSION['admin']); }
 
 function uses_temp_password(): bool { return setting('admin_hash') === null; }
 
+/** Временный пароль: случайный для каждой установки, лежит в data/.ht-first-password.txt. */
+function temp_password_hash(): string {
+    $hash = setting('temp_hash');
+    if ($hash === null) {
+        $pass = substr(strtr(base64_encode(random_bytes(12)), '+/=', 'xyz'), 0, 14);
+        file_put_contents(DATA_DIR . '/.ht-first-password.txt', "Временный пароль для входа в /admin: $pass\nПосле входа смените его в «Настройках» и удалите этот файл.\n");
+        set_setting('temp_hash', $hash = password_hash($pass, PASSWORD_DEFAULT));
+    }
+    return $hash;
+}
+
 function check_password(string $login, string $pass): bool {
     if (!hash_equals(ADMIN_LOGIN, $login)) return false;
-    $hash = setting('admin_hash');
-    return $hash === null ? hash_equals(TEMP_PASSWORD, $pass) : password_verify($pass, $hash);
+    $hash = setting('admin_hash') ?? temp_password_hash();
+    return password_verify($pass, $hash);
 }
 
 function csrf(): string {

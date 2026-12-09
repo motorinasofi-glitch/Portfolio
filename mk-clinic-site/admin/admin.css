@@ -109,3 +109,4 @@ textarea { resize: vertical; }
   .item__tools { flex-direction: row; justify-content: flex-end; }
   h1 { font-size: 1.7rem; }
 }
+.small-note { font-size: .85rem; margin: 0; }
