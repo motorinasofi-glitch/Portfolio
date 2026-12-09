@@ -1,5 +1,5 @@
-/* © 2026 Софья Моторина. Бутон — яркая игривая версия: шторка, плитки-пазл, картинки внутри текста. */
-:root { --bg: #f0ede8; --panel: #e5e1db; --ink: #3a3937; --mute: #8a857e; --f: 'Inter Tight', system-ui, sans-serif;
+/* © 2026 Софья Моторина. Обжиг — магазин авторской керамики: шторка, плитки-пазл, картинки внутри текста. */
+:root { --bg: #efe9e2; --panel: #e2d8cc; --ink: #2f2a26; --mute: #8c8076; --clay: #b8572f; --f: 'Inter Tight', system-ui, sans-serif;
   --pad: clamp(18px, 2.2vw, 32px); --pop: cubic-bezier(.34, 1.56, .64, 1); --ease: cubic-bezier(.65, 0, .35, 1); --out: cubic-bezier(.22, 1, .36, 1); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 500 16px/1.45 var(--f); -webkit-font-smoothing: antialiased; }
@@ -7,12 +7,13 @@ a { color: inherit; }
 img { display: block; }
 
 /* шторка-прелоадер уезжает вверх */
-.curtain { position: fixed; inset: 0; z-index: 100; background: #3b3b3b; transform-origin: top; transition: transform 1.1s var(--ease) .15s; }
+.curtain { position: fixed; inset: 0; z-index: 100; background: var(--clay); transform-origin: top; transition: transform 1.1s var(--ease) .15s; }
 .is-in .curtain { transform: translateY(-100%); }
 
 .top { position: fixed; z-index: 30; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); pointer-events: none; }
 .top > * { pointer-events: auto; }
 .brand { font-weight: 600; font-size: 1.5rem; letter-spacing: -.04em; text-decoration: none; }
+.brand sup { font-size: .45em; font-weight: 500; }
 .burger { width: 40px; height: 40px; border: 0; background: #fff; display: grid; place-content: center; gap: 4px; cursor: pointer; }
 .burger i { display: block; width: 18px; height: 1.5px; background: var(--ink); }
 
@@ -49,10 +50,11 @@ img { display: block; }
 /* пара карточек: фото проявляется из мягкого свечения */
 .pair { display: grid; grid-template-columns: 1fr 1fr; }
 .card { background: var(--bg); }
+.card:nth-child(2) .btn { background: var(--clay); }
 .card__stage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center; }
 .card__glow { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0) 65%);
   transform: scale(.4); opacity: 0; transition: transform 1.4s var(--out), opacity 1.4s; }
-.card__img { position: absolute; width: 64%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; opacity: 0; filter: blur(30px); transform: scale(.85) translateY(30px);
+.card__img { position: absolute; width: 58%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; opacity: 0; filter: blur(30px); transform: scale(.85) translateY(30px);
   transition: opacity 1.2s var(--out) .2s, filter 1.2s var(--out) .2s, transform 1.4s var(--out) .2s; }
 .card.is-on .card__glow { transform: scale(1.4); opacity: .9; }
 .card.is-on .card__img.is-on { opacity: 1; filter: none; transform: none; }
