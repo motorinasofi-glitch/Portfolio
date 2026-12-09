@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- © 2026 Софья Моторина. Все права защищены. Копирование дизайна и кода без письменного разрешения запрещено. -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бутон — цветочная мастерская · концепт</title>
+  <meta name="author" content="Софья Моторина">
+  <meta name="copyright" content="© 2026 Софья Моторина. Все права защищены.">
+  <meta name="description" content="Концепт сайта цветочного бутика. Дизайн и разработка: Софья Моторина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">бутон<i>.</i></a>
+  <nav class="top__nav"><a href="#">Букеты</a><a href="#">Подписка</a><a href="#">Свадьбы</a><a href="#">Доставка</a></nav>
+  <a class="pill" href="#"><span class="pill__dot"></span>Собрать букет</a>
+</header>
+
+<section class="stage" id="stage">
+  <div class="stage__sticky">
+    <div class="glow" aria-hidden="true"></div>
+    <canvas id="petals" aria-hidden="true"></canvas>
+
+    <span class="corner corner--tl mono">01 — цветочная мастерская</span>
+    <span class="corner corner--tr mono">сезон · зима 2026</span>
+    <span class="corner corner--bl mono"><i id="counter">01</i> / 02</span>
+    <span class="corner corner--br mono">листайте ↓</span>
+
+    <div class="copy copy--a" id="copyA">
+      <h1 class="title">
+        <span class="ln"><span>Букет,</span></span>
+        <span class="ln"><span>собранный</span></span>
+        <span class="ln"><span><em>по лепестку</em></span></span>
+      </h1>
+      <p class="sub">Авторские букеты из сезонных цветов. <span class="hint-d">Проведите курсором по букету, и лепестки отзовутся.</span><span class="hint-m">Коснитесь букета, и лепестки отзовутся.</span></p>
+    </div>
+
+    <div class="copy copy--b" id="copyB" aria-hidden="true">
+      <p class="mono kick">02 — как мы собираем</p>
+      <h2 class="title title--b">Каждый букет<br>звучит <em>один раз</em></h2>
+      <p class="sub">Флорист собирает букет из цветов, которые пришли этим утром, поэтому двух одинаковых не бывает.</p>
+      <a class="cta" href="#"><span>Собрать свой букет</span><i>→</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <p class="mono">Следующие блоки — после «ок» по первому экрану.</p>
+  <p class="foot">© 2026 Дизайн и разработка: <a href="../../index.html">Софья Моторина</a>. Все права защищены, копирование запрещено.</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
