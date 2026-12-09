@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карст — три варианта типографики</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e7e3db; color: #1e1d1b; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  .v { height: 100vh; min-height: 820px; display: grid; grid-template-columns: 5fr 7fr; gap: 24px; padding: 24px 32px 32px; border-bottom: 1px solid #1e1d1b; }
+  .l { display: flex; flex-direction: column; }
+  .tag { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #1e1d1b; }
+  .h { margin-top: auto; text-wrap: balance; }
+  .p { margin-top: 20px; max-width: 30em; color: #4a4640; }
+  .spec { margin-top: 28px; border-top: 1px solid #1e1d1b; }
+  .spec div { display: grid; grid-template-columns: 8.5em 1fr; padding: 8px 0; border-bottom: 1px solid #cbc5ba; }
+  .spec dt { color: #625d56; }
+  .btn { display: inline-flex; align-items: center; height: 50px; padding: 0 24px; margin-top: 28px; align-self: flex-start; background: #1e1d1b; color: #f1eee8; }
+  .r { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; min-height: 0; }
+  .ph { background: #b9b2a6 url(https://images.unsplash.com/photo-1770941326576-eb1520695ec8?w=1200&q=75&auto=format&fit=crop) center/cover; }
+  .cards { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; min-height: 0; }
+  .card { display: flex; flex-direction: column; min-height: 0; }
+  .card i { flex: 1; min-height: 0; background: #cfc8bc center/cover; }
+  .meta { display: flex; justify-content: space-between; padding-top: 10px; color: #625d56; }
+  .card h3 { margin-top: 2px; }
+  .card p { color: #625d56; }
+
+  /* A — Паспорт: Sofia Sans Extra Condensed + Sofia Sans */
+  .a { font-family: 'Sofia Sans', sans-serif; font-size: 17px; line-height: 1.42; letter-spacing: .005em; }
+  .a .tag, .a .spec, .a .meta, .a .btn { font-size: 13px; font-weight: 500; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .a .h { font: 500 clamp(4.2rem, 7.6vw, 8.6rem)/.86 'Sofia Sans Extra Condensed', sans-serif; letter-spacing: -.012em; }
+  .a .card h3 { font: 600 34px/1 'Sofia Sans Extra Condensed'; letter-spacing: 0; }
+  .a .card p { font-size: 15px; }
+
+  /* B — Книга: Brygada 1918 + Golos Text */
+  .b { font-family: 'Golos Text', sans-serif; font-size: 16px; line-height: 1.55; }
+  .b .tag, .b .spec, .b .meta, .b .btn { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .b .h { font: 400 clamp(3rem, 5.3vw, 5.8rem)/.98 'Brygada 1918', serif; letter-spacing: -.022em; }
+  .b .card h3 { font: 500 27px/1.1 'Brygada 1918', serif; letter-spacing: -.01em; }
+  .b .card p { font-size: 14px; }
+
+  /* C — Инженер: Geologica + Martian Mono */
+  .c { font-family: 'Geologica', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.5; }
+  .c .tag, .c .spec, .c .meta, .c .btn { font: 400 11px/1.5 'Martian Mono', monospace; letter-spacing: -.01em; }
+  .c .h { font-weight: 400; font-size: clamp(3rem, 5.6vw, 6.2rem); line-height: .95; letter-spacing: -.055em; }
+  .c .card h3 { font-weight: 500; font-size: 24px; line-height: 1.1; letter-spacing: -.035em; }
+  .c .card p { font-size: 14px; }
+</style>
+</head>
+<body>
+<section class="v a">
+  <div class="l">
+    <p class="tag"><span>Вариант A · «Паспорт»</span><span>Sofia Sans Extra Condensed + Sofia Sans</span></p>
+    <h1 class="h">Раковины из&nbsp;цельного камня и&nbsp;смесители из&nbsp;латуни</h1>
+    <p class="p">Узкий гротеск болгарской студии Lettersoup. Кириллица нарисована родная, а не добавлена к латинице. Заголовок плотный, как надпись на этикетке.</p>
+    <dl class="spec"><div><dt>Модель</dt><dd>Б-04 «Литьё»</dd></div><div><dt>Материал</dt><dd>Литая бронза</dd></div><div><dt>Размер</dt><dd>460 × 460 × 150 мм</dd></div><div><dt>Цена</dt><dd>от 126 000 ₽</dd></div></dl>
+    <a class="btn">Открыть каталог</a>
+  </div>
+  <div class="r"><div class="ph"></div><div class="cards">
+    <div class="card"><i style="background-image:url(https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=600&q=70&auto=format&fit=crop)"></i><div class="meta"><span>К-01</span><span>от 148 000 ₽</span></div><h3>Глыба</h3><p>Серый известняк, 600 × 420 мм</p></div>
+    <div class="card"><i style="background-image:url(https://images.unsplash.com/photo-1585145867968-1c84b521743a?w=600&q=70&auto=format&fit=crop)"></i><div class="meta"><span>Л-01</span><span>от 54 000 ₽</span></div><h3>Исток</h3><p>Латунь без покрытия, вынос 180 мм</p></div>
+  </div></div>
+</section>
+
+<section class="v b">
+  <div class="l">
+    <p class="tag"><span>Вариант B · «Книга»</span><span>Brygada 1918 + Golos Text</span></p>
+    <h1 class="h">Раковины из&nbsp;цельного камня и&nbsp;смесители из&nbsp;латуни</h1>
+    <p class="p">Антиква по мотивам польского шрифта 1918 года: тёплая, с заметными засечками, без глянца модных журналов. Текст набран русским гротеском Golos от «ПараТайпа».</p>
+    <dl class="spec"><div><dt>Модель</dt><dd>Б-04 «Литьё»</dd></div><div><dt>Материал</dt><dd>Литая бронза</dd></div><div><dt>Размер</dt><dd>460 × 460 × 150 мм</dd></div><div><dt>Цена</dt><dd>от 126 000 ₽</dd></div></dl>
+    <a class="btn">Открыть каталог</a>
+  </div>
+  <div class="r"><div class="ph"></div><div class="cards">
+    <div class="card"><i style="background-image:url(https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=600&q=70&auto=format&fit=crop)"></i><div class="meta"><span>К-01</span><span>от 148 000 ₽</span></div><h3>Глыба</h3><p>Серый известняк, 600 × 420 мм</p></div>
+    <div class="card"><i style="background-image:url(https://images.unsplash.com/photo-1585145867968-1c84b521743a?w=600&q=70&auto=format&fit=crop)"></i><div class="meta"><span>Л-01</span><span>от 54 000 ₽</span></div><h3>Исток</h3><p>Латунь без покрытия, вынос 180 мм</p></div>
+  </div></div>
+</section>
+
+<section class="v c">
+  <div class="l">
+    <p class="tag"><span>Вариант C · «Инженер»</span><span>Geologica + Martian Mono</span></p>
+    <h1 class="h">Раковины из&nbsp;цельного камня и&nbsp;смесители из&nbsp;латуни</h1>
+    <p class="p">Гротеск с инженерными срезами и моноширинный шрифт для кодов и размеров. Заголовок собран плотно, с отрицательным трекингом, как в техническом каталоге.</p>
+    <dl class="spec"><div><dt>Модель</dt><dd>Б-04 «Литьё»</dd></div><div><dt>Материал</dt><dd>Литая бронза</dd></div><div><dt>Размер</dt><dd>460 × 460 × 150 мм</dd></div><div><dt>Цена</dt><dd>от 126 000 ₽</dd></div></dl>
+    <a class="btn">Открыть каталог</a>
+  </div>
+  <div class="r"><div class="ph"></div><div class="cards">
+    <div class="card"><i style="background-image:url(https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=600&q=70&auto=format&fit=crop)"></i><div class="meta"><span>К-01</span><span>от 148 000 ₽</span></div><h3>Глыба</h3><p>Серый известняк, 600 × 420 мм</p></div>
+    <div class="card"><i style="background-image:url(https://images.unsplash.com/photo-1585145867968-1c84b521743a?w=600&q=70&auto=format&fit=crop)"></i><div class="meta"><span>Л-01</span><span>от 54 000 ₽</span></div><h3>Исток</h3><p>Латунь без покрытия, вынос 180 мм</p></div>
+  </div></div>
+</section>
+</body>
+</html>
