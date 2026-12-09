@@ -1,0 +1,6 @@
+# Закрываем служебные папки от посторонних
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm)$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- © 2026 Софья Моторина. Все права защищены. Копирование дизайна и кода без письменного разрешения запрещено. -->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бутон — цветочная мастерская · концепт</title>
+  <meta name="author" content="Софья Моторина">
+  <meta name="copyright" content="© 2026 Софья Моторина. Все права защищены.">
+  <meta name="description" content="Концепт сайта цветочного бутика. Дизайн и разработка: Софья Моторина.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">бутон<i>.</i></a>
+  <nav class="top__nav"><a href="#">Букеты</a><a href="#">Подписка</a><a href="#">Свадьбы</a><a href="#">Доставка</a></nav>
+  <a class="pill" href="#"><span class="pill__dot"></span>Собрать букет</a>
+</header>
+
+<section class="reel" id="reel">
+  <div class="reel__sticky">
+    <div class="frames" aria-hidden="true">
+      <img class="frame" data-k="0" src="https://images.unsplash.com/photo-1620384714641-d3d9b4666c5a?w=1800&q=80&auto=format" data-cx="48%" data-cy="45%" alt="">
+      <img class="frame" data-k="1" src="https://images.unsplash.com/photo-1652324122070-f93b5d1a3895?w=2200&q=80&auto=format" data-cx="52%" data-cy="40%" alt="">
+      <img class="frame" data-k="2" src="https://images.unsplash.com/photo-1652324122068-14802bb59e15?w=2200&q=80&auto=format" data-cx="62%" data-cy="42%" alt="">
+    </div>
+    <img class="reel__still" src="https://images.unsplash.com/photo-1652324122070-f93b5d1a3895?w=900&h=1000&fit=crop&q=80&auto=format" alt="Белый пион на тёмном фоне">
+    <div class="reel__shade" aria-hidden="true"></div>
+
+    <span class="corner corner--tl mono">цветочная мастерская</span>
+    <span class="corner corner--tr mono">сезон · зима 2026</span>
+    <span class="corner corner--bl mono"><i id="counter">01</i> / 03</span>
+    <span class="corner corner--br mono">листайте ↓</span>
+    <div class="reel__bar" aria-hidden="true"><i id="bar"></i></div>
+
+    <div class="cap is-on" data-cap="0">
+      <p class="mono kick">01 — бутон</p>
+      <h1 class="title">Всё начинается<br><em>с бутона</em></h1>
+      <p class="sub">Авторские букеты из сезонных цветов. Листайте, и цветок раскроется у вас на глазах.</p>
+    </div>
+    <div class="cap" data-cap="1">
+      <p class="mono kick">02 — цветок</p>
+      <h2 class="title">Раскрываем<br><em>вручную</em></h2>
+      <p class="sub">Флорист подбирает цветы под повод и характер человека, которому их подарят.</p>
+    </div>
+    <div class="cap" data-cap="2">
+      <p class="mono kick">03 — букет</p>
+      <h2 class="title">Каждый букет<br>звучит <em>один раз</em></h2>
+      <p class="sub">Собираем из цветов, которые пришли этим утром, поэтому двух одинаковых не бывает.</p>
+      <a class="cta" href="#"><span>Собрать свой букет</span><i>→</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <p class="mono">Следующие блоки — после «ок» по первому экрану.</p>
+  <p class="foot">© 2026 Дизайн и разработка: <a href="../../index.html">Софья Моторина</a>. Все права защищены, копирование запрещено.</p>
+  <p class="foot">Фото: <a href="https://unsplash.com/@lauraadaiphoto">laura adai</a>, <a href="https://unsplash.com/@rachf_">Rachel Fang</a> / Unsplash</p>
+</section>
+
+<script src="reel.js"></script>
+</body>
+</html>
