@@ -140,16 +140,16 @@
   function loop(t) {
     raf = 0;
     if (!visible) return;
-    if (!started) { started = t; nextDrop = t + 900; }
+    if (!started) { started = t; nextDrop = t + 1500; }
     const life = (t - started) / 1000;
     // вступление: фото проявляется из темноты
     const k = Math.min(1, life / 2.2), ease = 1 - Math.pow(1 - k, 3);
-    gl.uniform1f(uBright, .18 + .82 * ease);
+    gl.uniform1f(uBright, .75 + .25 * ease);
     // сами по себе падают капли: первая большая, потом редкие мелкие
     if (!reduce && t > nextDrop) {
-      if (life < 1.5) drop(.5, .42, 10, -1.6);
+      if (life < 2) drop(.5, .5, 10, -1.6);
       else drop(.15 + Math.random() * .7, .2 + Math.random() * .6, 3 + Math.round(Math.random() * 2), -.55);
-      nextDrop = t + (life < 1.5 ? 1100 : 1600 + Math.random() * 2200);
+      nextDrop = t + (life < 2 ? 1100 : 1600 + Math.random() * 2200);
     }
     step(); step();
     upload();

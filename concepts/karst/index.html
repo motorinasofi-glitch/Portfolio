@@ -4,161 +4,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Карст — авторская сантехника из камня и латуни · концепт</title>
-  <meta name="description" content="Концепт сайта бренда авторской сантехники: раковины из камня и смесители из латуни.">
+  <title>Карст — раковины из камня и смесители из латуни · концепт</title>
+  <meta name="description" content="Концепт сайта мастерской авторской сантехники: раковины из цельного камня и смесители из латуни.">
   <meta name="author" content="Софья Моторина">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
-  <a class="brand" href="#" aria-label="Карст, на главную">карст</a>
+  <a class="brand" href="#" aria-label="Карст, на главную">Карст</a>
   <nav class="nav" aria-label="Разделы">
-    <a href="#collection">Коллекция</a>
-    <a href="#materials">Материалы</a>
-    <a href="#process">Мастерская</a>
+    <a href="#catalog">Каталог <sup>6</sup></a>
+    <a href="#finishes">Отделки</a>
+    <a href="#order-steps">Как заказать</a>
   </nav>
-  <a class="cart" href="#order">Корзина <span>0</span></a>
+  <a class="cart mono" href="#order">Корзина (0)</a>
 </header>
 
 <main>
-  <!-- 1. Первый экран: фото, по которому идёт настоящая рябь -->
+  <!-- 1. Первый экран: каталожная карточка + фото с живой водой -->
   <section class="hero" id="hero">
-    <div class="hero__media">
-      <img class="hero__img" id="heroImg" crossorigin="anonymous"
-        src="https://images.unsplash.com/photo-1770941326576-eb1520695ec8?w=2200&q=80&auto=format&fit=crop"
-        alt="Вода льётся в бронзовую раковину">
-      <canvas class="hero__gl" id="water" aria-hidden="true"></canvas>
-      <div class="hero__shade"></div>
-    </div>
+    <div class="hero__text">
+      <p class="mono hero__kicker">Мастерская сантехники · каталог 2026</p>
+      <h1 class="hero__title">Раковины из&nbsp;цельного камня и&nbsp;смесители из&nbsp;латуни</h1>
 
-    <div class="hero__content">
-      <p class="eyebrow hero__eyebrow"><span class="ln"><span>Авторская сантехника · камень и латунь</span></span></p>
-      <h1 class="hero__title">
-        <span class="ln"><span>Вода помнит</span></span>
-        <span class="ln"><span><em>каждый</em> камень</span></span>
-      </h1>
-      <div class="hero__foot">
-        <p class="hero__lead">Раковины из цельного камня и&nbsp;смесители из&nbsp;латуни. Каждую вещь доводит до&nbsp;конца один мастер.</p>
-        <a class="btn btn--light magnet" href="#collection"><span>Смотреть коллекцию</span><i aria-hidden="true">↓</i></a>
+      <dl class="spec mono" aria-label="Модель на фото">
+        <div><dt>На фото</dt><dd>Б-04 «Литьё»</dd></div>
+        <div><dt>Материал</dt><dd>Литая бронза</dd></div>
+        <div><dt>Размер</dt><dd>460 × 460 × 150 мм</dd></div>
+        <div><dt>Цена</dt><dd>от 126 000 ₽</dd></div>
+      </dl>
+
+      <div class="hero__actions">
+        <a class="btn" href="#catalog"><span>Открыть каталог</span></a>
+        <a class="link" href="#order">Заказать по размерам</a>
       </div>
     </div>
 
-    <p class="hero__hint" aria-hidden="true"><span class="hint-dot"></span>Проведите по воде</p>
-  </section>
-
-  <!-- 2. Манифест: текст проявляется из серого -->
-  <section class="manifest">
-    <p class="eyebrow">( о мастерской )</p>
-    <p class="manifest__text reveal-words">Мы не делаем ванные комнаты. Мы делаем предмет, к&nbsp;которому подходят утром первым делом: тяжёлую каменную чашу, холодную латунь под рукой, звук воды, которая падает ровно туда, куда нужно.</p>
-  </section>
-
-  <!-- 3. Коллекция: горизонтальная лента -->
-  <section class="collection" id="collection">
-    <div class="collection__sticky">
-      <div class="collection__head">
-        <h2 class="h2">Коллекция <em>№1</em></h2>
-        <p class="collection__count"><span id="colIdx">01</span> / 06</p>
+    <figure class="hero__media">
+      <div class="hero__frame">
+        <img class="hero__img" id="heroImg" crossorigin="anonymous"
+          src="https://images.unsplash.com/photo-1770941326576-eb1520695ec8?w=2000&q=80&auto=format&fit=crop"
+          alt="Вода льётся в бронзовую раковину">
+        <canvas class="hero__gl" id="water" aria-hidden="true"></canvas>
       </div>
-      <div class="rail" id="rail">
-        <article class="item">
-          <div class="item__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=1100&q=80&auto=format&fit=crop" alt="Каменная раковина с чёрным матовым смесителем"></div>
-          <div class="item__meta"><h3>Глыба</h3><p>Раковина · серый известняк</p><b>от 148 000 ₽</b></div>
-        </article>
-        <article class="item">
-          <div class="item__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595515106965-fabf06244e92?w=1100&q=80&auto=format&fit=crop" alt="Чёрная керамическая раковина со стальным смесителем"></div>
-          <div class="item__meta"><h3>Ночь</h3><p>Раковина · чёрная керамика</p><b>от 92 000 ₽</b></div>
-        </article>
-        <article class="item">
-          <div class="item__img"><img loading="lazy" src="https://images.unsplash.com/photo-1564518823771-494a12735793?w=1100&q=80&auto=format&fit=crop" alt="Квадратная белая раковина с латунным смесителем"></div>
-          <div class="item__meta"><h3>Куб</h3><p>Раковина · белый литьевой камень</p><b>от 76 000 ₽</b></div>
-        </article>
-        <article class="item">
-          <div class="item__img"><img loading="lazy" src="https://images.unsplash.com/photo-1585145867968-1c84b521743a?w=1100&q=80&auto=format&fit=crop" alt="Латунный смеситель над чёрной раковиной"></div>
-          <div class="item__meta"><h3>Исток</h3><p>Смеситель · латунь без покрытия</p><b>от 54 000 ₽</b></div>
-        </article>
-        <article class="item">
-          <div class="item__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535116-d0401260e7cf?w=1100&q=80&auto=format&fit=crop" alt="Белая керамическая чаша на белой столешнице"></div>
-          <div class="item__meta"><h3>Чаша</h3><p>Раковина · белая глазурь</p><b>от 68 000 ₽</b></div>
-        </article>
-        <article class="item">
-          <div class="item__img"><img loading="lazy" src="https://images.unsplash.com/photo-1596180741712-5c44787a3f9e?w=1100&q=80&auto=format&fit=crop" alt="Коричнево-белая керамическая раковина"></div>
-          <div class="item__meta"><h3>Глина</h3><p>Раковина · обожжённая глина</p><b>от 84 000 ₽</b></div>
-        </article>
-      </div>
-      <div class="progress" aria-hidden="true"><i id="colBar"></i></div>
-    </div>
+      <figcaption class="mono hero__cap"><span>Проведите курсором по фото — по нему пойдёт рябь</span><span>Фото: Clay Banks / Unsplash</span></figcaption>
+    </figure>
   </section>
 
-  <!-- 4. Материалы: список, фото следует за наведением -->
-  <section class="materials" id="materials">
-    <div class="materials__head">
-      <p class="eyebrow">( материалы )</p>
-      <h2 class="h2">Три материала, <em>которые</em> стареют красиво</h2>
+  <!-- 2. Каталог: сетка моделей с кодами, как в каталоге мастерской -->
+  <section class="catalog" id="catalog">
+    <div class="sec-head">
+      <h2 class="h2">Каталог</h2>
+      <div class="tabs mono" role="tablist" aria-label="Фильтр каталога">
+        <button class="tab is-on" data-f="all" role="tab" aria-selected="true">Всё <sup>6</sup></button>
+        <button class="tab" data-f="sink" role="tab" aria-selected="false">Раковины <sup>5</sup></button>
+        <button class="tab" data-f="tap" role="tab" aria-selected="false">Смесители <sup>1</sup></button>
+      </div>
     </div>
-    <ul class="mats" id="mats">
-      <li class="mat" data-img="https://images.unsplash.com/photo-1763485956070-431fca7bc030?w=900&q=80&auto=format&fit=crop">
-        <span class="mat__n">01</span><span class="mat__name">Камень</span><span class="mat__txt">Чашу вытачивают из цельного блока. Прожилки и поры остаются — по ним видно, что вещь одна такая.</span>
+
+    <ul class="grid">
+      <li class="card" data-t="sink">
+        <a href="#order">
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=900&q=80&auto=format&fit=crop" alt="Каменная раковина с чёрным матовым смесителем"></div>
+          <div class="card__meta mono"><span>К-01</span><span>от 148 000 ₽</span></div>
+          <h3>Глыба</h3>
+          <p>Серый известняк, 600 × 420 мм</p>
+        </a>
       </li>
-      <li class="mat" data-img="https://images.unsplash.com/photo-1619365566184-272a34acfeb9?w=900&q=80&auto=format&fit=crop">
-        <span class="mat__n">02</span><span class="mat__name">Латунь</span><span class="mat__txt">Без хрома и лака. Со временем темнеет там, где её не касаются, и светлеет под рукой.</span>
+      <li class="card" data-t="sink">
+        <a href="#order">
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595515106965-fabf06244e92?w=900&q=80&auto=format&fit=crop" alt="Чёрная керамическая раковина со стальным смесителем"></div>
+          <div class="card__meta mono"><span>К-02</span><span>от 92 000 ₽</span></div>
+          <h3>Ночь</h3>
+          <p>Чёрная керамика, 500 × 380 мм</p>
+        </a>
       </li>
-      <li class="mat" data-img="https://images.unsplash.com/photo-1779366034018-46311978eb66?w=900&q=80&auto=format&fit=crop">
-        <span class="mat__n">03</span><span class="mat__name">Мрамор</span><span class="mat__txt">Для столешниц и консолей. Подбираем плиту так, чтобы рисунок продолжал линию раковины.</span>
+      <li class="card" data-t="sink">
+        <a href="#order">
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1564518823771-494a12735793?w=900&q=80&auto=format&fit=crop" alt="Квадратная белая раковина с латунным смесителем"></div>
+          <div class="card__meta mono"><span>К-03</span><span>от 76 000 ₽</span></div>
+          <h3>Куб</h3>
+          <p>Белый литьевой камень, 400 × 400 мм</p>
+        </a>
+      </li>
+      <li class="card" data-t="tap">
+        <a href="#order">
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1585145867968-1c84b521743a?w=900&q=80&auto=format&fit=crop" alt="Латунный смеситель над чёрной раковиной"></div>
+          <div class="card__meta mono"><span>Л-01</span><span>от 54 000 ₽</span></div>
+          <h3>Исток</h3>
+          <p>Латунь без покрытия, вынос 180 мм</p>
+        </a>
+      </li>
+      <li class="card" data-t="sink">
+        <a href="#order">
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535116-d0401260e7cf?w=900&q=80&auto=format&fit=crop" alt="Белая керамическая чаша на белой столешнице"></div>
+          <div class="card__meta mono"><span>К-04</span><span>от 68 000 ₽</span></div>
+          <h3>Чаша</h3>
+          <p>Белая глазурь, Ø 420 мм</p>
+        </a>
+      </li>
+      <li class="card" data-t="sink">
+        <a href="#order">
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1596180741712-5c44787a3f9e?w=900&q=80&auto=format&fit=crop" alt="Коричнево-белая керамическая раковина"></div>
+          <div class="card__meta mono"><span>К-05</span><span>от 84 000 ₽</span></div>
+          <h3>Глина</h3>
+          <p>Обожжённая глина, 520 × 400 мм</p>
+        </a>
       </li>
     </ul>
-    <figure class="mat-float" id="matFloat" aria-hidden="true"><img alt=""></figure>
   </section>
 
-  <!-- 5. Большое фото с раскрытием -->
-  <section class="wide">
-    <figure class="wide__fig clip-reveal">
-      <img loading="lazy" src="https://images.unsplash.com/photo-1771681744660-d3ff70bc24a2?w=2200&q=80&auto=format&fit=crop" alt="Раковина с латунным смесителем и растением в интерьере">
-    </figure>
-    <p class="wide__cap">Комплект «Куб» и «Исток» в частном доме. Фото для примера.</p>
+  <!-- 3. Отделки: любая модель в любом материале -->
+  <section class="finishes" id="finishes">
+    <div class="sec-head">
+      <h2 class="h2">Отделки</h2>
+      <p class="sec-note">Любую раковину делаем в&nbsp;любом из&nbsp;четырёх камней, любой смеситель — в&nbsp;одной из&nbsp;трёх отделок латуни.</p>
+    </div>
+    <div class="sw-groups">
+      <div class="sw-group">
+        <p class="mono sw-title">Камень</p>
+        <ul class="swatches">
+          <li><i style="--c:#d9cbb4"></i><b>Травертин</b><span class="mono">T-1</span></li>
+          <li><i style="--c:#9c9890"></i><b>Известняк серый</b><span class="mono">T-2</span></li>
+          <li><i style="--c:#4f5a4c"></i><b>Мрамор верде</b><span class="mono">T-3</span></li>
+          <li><i style="--c:#2a2927"></i><b>Базальт</b><span class="mono">T-4</span></li>
+        </ul>
+      </div>
+      <div class="sw-group">
+        <p class="mono sw-title">Латунь</p>
+        <ul class="swatches">
+          <li><i style="--c:#c3a06a"></i><b>Сырая</b><span class="mono">L-1</span></li>
+          <li><i style="--c:#8a6b45"></i><b>Состаренная</b><span class="mono">L-2</span></li>
+          <li><i style="--c:#2f2c29"></i><b>Воронёная</b><span class="mono">L-3</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <!-- 6. Как заказать -->
-  <section class="process" id="process">
-    <h2 class="h2">Как появляется <em>ваша</em> раковина</h2>
-    <ol class="steps">
-      <li class="step"><span class="step__n">01</span><h3>Разговор</h3><p>Присылаете план ванной или фото. Обсуждаем размеры, камень и характер воды.</p></li>
-      <li class="step"><span class="step__n">02</span><h3>Эскиз и образец</h3><p>Рисуем чашу под ваше место и привозим образец камня и латуни, чтобы потрогать.</p></li>
-      <li class="step"><span class="step__n">03</span><h3>Мастерская</h3><p>Мастер вытачивает чашу и шлифует вручную. Присылаем фото на каждом этапе.</p></li>
-      <li class="step"><span class="step__n">04</span><h3>Установка</h3><p>Привозим и ставим сами, проверяем слив и напор при вас.</p></li>
-    </ol>
+  <!-- 4. Как заказать: таблица вместо карточек-шагов -->
+  <section class="steps" id="order-steps">
+    <div class="sec-head"><h2 class="h2">Как заказать</h2></div>
+    <table class="table">
+      <thead class="mono"><tr><th>Этап</th><th>Что делаем</th><th>Что вы получаете</th></tr></thead>
+      <tbody>
+        <tr><td>Замер</td><td>Смотрим план ванной или фото, уточняем размеры ниши и подводку воды</td><td>Список моделей, которые встанут</td></tr>
+        <tr><td>Образцы</td><td>Привозим образцы камня и латуни</td><td>Выбранный материал, который можно потрогать</td></tr>
+        <tr><td>Изготовление</td><td>Вытачиваем чашу и собираем смеситель</td><td>Фото с каждого этапа работы</td></tr>
+        <tr><td>Установка</td><td>Привозим, ставим, проверяем слив и напор</td><td>Готовая раковина и гарантия</td></tr>
+      </tbody>
+    </table>
   </section>
 
-  <!-- 7. Заявка -->
+  <!-- 5. Заявка -->
   <section class="order" id="order">
-    <p class="eyebrow">( заказ )</p>
-    <h2 class="order__title">Подберём раковину<br>под <em>вашу</em> ванную</h2>
+    <div>
+      <h2 class="h2">Заказать по&nbsp;размерам</h2>
+      <p class="sec-note">Пришлите план ванной или фото места. Ответим, какие модели подойдут и сколько это будет стоить.</p>
+    </div>
     <form class="form" onsubmit="event.preventDefault(); this.classList.add('is-sent');">
-      <label><span>Имя</span><input name="name" autocomplete="name" required></label>
-      <label><span>Телефон или Telegram</span><input name="contact" required></label>
-      <button class="btn btn--brass magnet" type="submit"><span>Отправить</span><i aria-hidden="true">→</i></button>
-      <p class="form__ok">Спасибо! Это концепт, заявка никуда не ушла.</p>
+      <label><span class="mono">Имя</span><input name="name" autocomplete="name" required></label>
+      <label><span class="mono">Телефон или Telegram</span><input name="contact" required></label>
+      <button class="btn" type="submit"><span>Отправить</span></button>
+      <p class="form__ok mono">Спасибо! Это концепт, заявка никуда не ушла.</p>
     </form>
   </section>
 </main>
 
 <footer class="foot">
-  <p class="foot__brand">карст</p>
-  <div class="foot__cols">
-    <p>Концепт для портфолио. Бренд, модели, цены и тексты условные.<br>© 2026 Софья Моторина</p>
-    <p class="credits">Фото: Unsplash —
-      <a href="https://unsplash.com/@claybanks" target="_blank" rel="noopener">Clay Banks</a>,
-      <a href="https://unsplash.com/@sanibell" target="_blank" rel="noopener">Sanibell BV</a>,
-      <a href="https://unsplash.com/@micheile" target="_blank" rel="noopener">micheile henderson</a>,
-      <a href="https://unsplash.com/@p_pixels_p" target="_blank" rel="noopener">Patrick Pahlke</a>,
-      <a href="https://unsplash.com/@petepxl" target="_blank" rel="noopener">Peter Muniz</a>,
-      <a href="https://unsplash.com/@___atmos" target="_blank" rel="noopener">Caroline Badran</a>
-    </p>
-  </div>
+  <p>Карст · концепт для портфолио. Бренд, модели, размеры и цены условные. © 2026 Софья Моторина</p>
+  <p class="credits">Фото с Unsplash:
+    <a href="https://unsplash.com/@claybanks" target="_blank" rel="noopener">Clay Banks</a>,
+    <a href="https://unsplash.com/@sanibell" target="_blank" rel="noopener">Sanibell BV</a>,
+    <a href="https://unsplash.com/@micheile" target="_blank" rel="noopener">micheile henderson</a></p>
 </footer>
 
 <script src="water.js"></script>
