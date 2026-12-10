@@ -42,7 +42,7 @@ sup { font: 400 .62em/1 var(--mono); vertical-align: .55em; margin-left: .15em; 
 :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
 
 /* ---------- шапка ---------- */
-.top { position: relative; z-index: 20; height: var(--top-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--pad); background: var(--slate); color: var(--slate-ink); }
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 20; height: var(--top-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--pad); background: transparent; color: var(--slate-ink); }
 .brand { font: 500 24px/1 var(--sans); letter-spacing: -.05em; }
 .nav { display: flex; gap: clamp(20px, 2.6vw, 44px); font-size: 15px; font-weight: 400; letter-spacing: -.01em; }
 .nav a:hover, .cart:hover { color: var(--water-tint); }
@@ -50,7 +50,7 @@ sup { font: 400 .62em/1 var(--mono); vertical-align: .55em; margin-left: .15em; 
 
 /* ---------- первый экран: карьер ---------- */
 .quarry { position: relative; height: 260vh; background: var(--slate); color: var(--slate-ink); }
-.quarry__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+.quarry__stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: var(--top-h); display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
 .word { position: relative; z-index: 1; align-self: center; display: flex; justify-content: space-between; padding: 0 var(--pad); font: 800 var(--word-fs, 28vw)/.8 var(--sans); letter-spacing: -.04em; user-select: none; }
 /* у каждой буквы свой кусок одной фотографии травертина: в покое блоки складываются в цельную плиту */
 .b { display: block; padding: .04em 0 .02em; background: #8d968f url(https://images.unsplash.com/photo-1780633006215-e026bf7eb34a?w=2000&q=70&auto=format&fit=crop) var(--bx, 0) center / var(--bw, 100vw) auto no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent;
