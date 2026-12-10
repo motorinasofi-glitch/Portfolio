@@ -32,6 +32,7 @@
   .shots img { display: block; width: 100%; height: auto; border: 1px solid #c3c9c3; }
   .shots figcaption { margin-top: 8px; font-size: 15px; color: #3d4541; }
   .shots i { font-style: normal; color: #2c6656; }
+  .shots figcaption a, .lead a, .note a { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 800px) { .shots, .shots.three { grid-template-columns: 1fr; } }
   @media (max-width: 800px) { thead { display: none; } tr { display: grid; padding: 16px 0; border-bottom: 1px solid #cbc5ba; } td { border: 0; padding: 3px 0; width: auto !important; } }
 </style>
@@ -40,6 +41,17 @@
   <p class="mono">Карст · концепт · работа с референсами</p>
   <h1>Откуда взяты идеи «Карста»</h1>
   <p class="lead">Отбирала сайты брендов сантехники, камня, керамики и мебели с наградами Awwwards (SOTD — сайт дня, SOTM — сайт месяца, HM — почётное упоминание). У каждого взят один конкретный приём, без копирования облика. В последней колонке указано, где этот приём на «Карсте».</p>
+
+  <section class="heroref" id="pinterest">
+    <h2>Pinterest, декабрь 2026: четыре новых первых экрана</h2>
+    <p class="lead">Искала на Pinterest с фильтром «Меньше ИИ» по запросам про скульптурные каменные раковины, травертиновые пьедесталы и сайты брендов ванных комнат. Картинки с Pinterest только для насмотренности, на сайт они не идут. Фото на сайте настоящие, с Unsplash, каждое проверено глазами. Для своих кадров есть <a href="PROMPTS.md">промпты</a>.</p>
+    <div class="shots three">
+      <figure><img src="refs/pinterest/1-sculptural-stone.jpg" alt="Подборка Pinterest: скульптурные каменные раковины с колотым краем"><figcaption><b>Скульптурный камень.</b> Колотый край снаружи, гладкая чаша внутри, формы как у раковины-гребешка. <i>Взято:</i> фонтан с фестонами в <a href="heroes/1-voda.html">варианте 1</a>, промпты 1 и 4.</figcaption></figure>
+      <figure><img src="refs/pinterest/2-travertine-pedestal.jpg" alt="Подборка Pinterest: рифлёные травертиновые пьедесталы"><figcaption><b>Рифлёный травертин.</b> Колонны-пьедесталы, наполовину сырые, наполовину полированные. <i>Взято:</i> ламели в <a href="heroes/4-riflenie.html">варианте 4</a>, промпт 2.</figcaption></figure>
+      <figure><img src="refs/pinterest/3-bathroom-brand-sites.jpg" alt="Подборка Pinterest: тёмные сайты брендов ванных комнат"><figcaption><b>Сайты брендов.</b> Тёмный фон, один большой кадр, мелкий текст по краям, подсветка в нишах. <i>Взято:</i> щель света в <a href="heroes/2-nisha.html">варианте 2</a>, смена материалов в <a href="heroes/3-material.html">варианте 3</a>.</figcaption></figure>
+    </div>
+    <p class="note mono">Все четыре варианта: <a href="heroes/index.html">heroes/</a></p>
+  </section>
 
   <section class="heroref">
     <h2>Первый экран: откуда идея</h2>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карст — 4 варианта первого экрана</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="heroes.css">
+<style>
+  body { background: var(--paper); color: var(--paper-ink); }
+  .wrap { padding: calc(var(--top-h) + 40px) var(--pad) 80px; }
+  .top { position: absolute; mix-blend-mode: normal; color: var(--paper-ink); }
+  h1 { font: 500 var(--fs-h1)/.98 var(--sans); letter-spacing: -.045em; max-width: 16ch; margin-bottom: 48px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2vw, 28px); }
+  .card { display: block; }
+  .card figure { margin: 0 0 14px; aspect-ratio: 16 / 10; overflow: hidden; background: #cfcac0; }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--out); }
+  .card:hover img { transform: scale(1.03); }
+  .card h2 { margin: 0 0 6px; font: 500 26px/1.1 var(--sans); letter-spacing: -.04em; }
+  .card p { color: #4a463f; max-width: 52ch; }
+  .card .mono { color: #6d685f; margin-top: 8px; }
+  .more { margin-top: 56px; display: flex; gap: 28px; flex-wrap: wrap; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Карст</a>
+  <nav class="nav" aria-label="Разделы"><a href="../index.html#catalog">Каталог</a><a href="../index.html#finishes">Отделки</a><a href="../index.html#order">Как заказать</a></nav>
+  <a class="cart" href="../index.html#catalog">Корзина (0)</a>
+</header>
+<main class="wrap">
+  <h1>Четыре варианта первого экрана</h1>
+  <div class="grid">
+    <a class="card" href="1-voda.html"><figure><img src="shots/1-voda.jpg" alt=""></figure><h2>1. Вода</h2><p>Каменная чаша фонтана с фестонами. Вода откликается на курсор, при загрузке по ней один раз проходит след. Капель нет.</p><p class="mono">Фото: Artem Astashov</p></a>
+    <a class="card" href="2-nisha.html"><figure><img src="shots/2-nisha.jpg" alt=""></figure><h2>2. Ниша</h2><p>Раковина из зелёного мрамора сначала видна в узкой щели, как подсветка в нише на снимке. При прокрутке щель раскрывается на весь экран, заголовок расходится в стороны.</p><p class="mono">Фото: Caroline Badran</p></a>
+    <a class="card" href="3-material.html"><figure><img src="shots/3-material.jpg" alt=""></figure><h2>3. Материал</h2><p>Четыре материала на одном экране. Кадр сменяется шторкой снизу, огромное название материала прокручивается по буквам. Наведение на список переключает сразу.</p><p class="mono">Фото: Caroline Badran, Peter Muniz, Tile Merchant Ireland, Sanibell BV</p></a>
+    <a class="card" href="4-riflenie.html"><figure><img src="shots/4-riflenie.jpg" alt=""></figure><h2>4. Рифление</h2><p>Светлый экран. Фото нарезано на ламели, как рифлёная травертиновая колонна, тренд 2026 с Pinterest. При прокрутке ламели сходятся в цельный кадр.</p><p class="mono">Фото: Peter Muniz</p></a>
+  </div>
+  <div class="more"><a class="link" href="../refs.html#pinterest">Референсы с Pinterest</a><a class="link" href="../index.html">Основной концепт (Карьер)</a></div>
+</main>
+</body>
+</html>
