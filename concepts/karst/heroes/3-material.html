@@ -17,11 +17,11 @@
   .mat::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(12,11,9,.55) 0, rgba(12,11,9,0) 26%, rgba(12,11,9,0) 50%, rgba(12,11,9,.8) 100%); }
   .mat h1 { position: absolute; z-index: 3; top: calc(var(--top-h) + clamp(16px, 4vh, 48px)); left: var(--pad); font: 500 clamp(1.7rem, 2.8vw, 3rem)/1 var(--sans); letter-spacing: -.045em; max-width: 13ch; }
   .mat__act { position: absolute; z-index: 3; top: calc(var(--top-h) + clamp(16px, 4vh, 48px)); right: var(--pad); display: flex; align-items: center; gap: 28px; }
-  .mat__name { position: absolute; z-index: 3; left: calc(var(--pad) - .06em); bottom: clamp(64px, 8vh, 96px); font: 800 clamp(4rem, 13.5vw, 15rem)/.8 var(--sans); letter-spacing: -.055em; white-space: nowrap; }
-  .mat__name .ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
+  .mat__name { position: absolute; z-index: 3; left: var(--pad); bottom: clamp(96px, 12vh, 128px); font: 800 clamp(2.4rem, 9.5vw, 10rem)/1 var(--sans); letter-spacing: -.055em; white-space: nowrap; }
+  .mat__name .ch { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em 0 .2em; margin-bottom: -.2em; }
   .mat__name .ch i { display: block; font-style: normal; animation: up .8s var(--out) both; animation-delay: calc(var(--i) * 28ms); }
-  @keyframes up { from { transform: translateY(100%); } }
-  .mat__list { position: absolute; z-index: 3; right: var(--pad); bottom: clamp(64px, 8vh, 96px); width: min(300px, 30vw); list-style: none; margin: 0; padding: 0; }
+  @keyframes up { from { transform: translateY(125%); } }
+  .mat__list { position: absolute; z-index: 3; right: var(--pad); bottom: clamp(96px, 12vh, 128px); width: min(300px, 30vw); list-style: none; margin: 0; padding: 0; }
   .mat__list button { display: grid; grid-template-columns: 28px 1fr; width: 100%; padding: 12px 0 10px; background: none; border: 0; border-top: 1px solid rgba(236,233,226,.28); color: var(--ink-mute); text-align: left; cursor: pointer; position: relative; font: 400 15px/1.2 var(--sans); letter-spacing: -.01em; }
   .mat__list button .mono { padding-top: 2px; }
   .mat__list button[aria-pressed="true"] { color: var(--ink); }
@@ -31,9 +31,9 @@
   @keyframes bar { to { width: 100%; } }
   .mat .credit { position: absolute; z-index: 3; left: var(--pad); bottom: 24px; }
   @media (max-width: 760px) {
-    .mat__act { top: auto; right: auto; left: var(--pad); bottom: 230px; }
-    .mat__name { bottom: 290px; font-size: 17vw; }
-    .mat__list { left: var(--pad); right: var(--pad); width: auto; bottom: 64px; }
+    .mat__act { top: auto; right: auto; left: var(--pad); bottom: 240px; }
+    .mat__name { bottom: 316px; }
+    .mat__list { left: var(--pad); right: var(--pad); width: auto; bottom: 76px; }
   }
 </style>
 </head>
@@ -71,16 +71,20 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DUR = 5000;
   let cur = 0, timer = 0, paused = false, left = DUR, t0 = 0;
-  function letters(s) { name.innerHTML = [...s].map((c, i) => '<span class="ch"><i style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</i></span>').join(''); name.setAttribute('aria-label', s); fit(); }
-  // название занимает всё место слева от списка, но не больше 13.5vw по высоте
+  function letters(s) { name.innerHTML = [...s].map((c, i) => '<span class="ch"><i style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</i></span>').join(''); name.setAttribute('aria-label', s); }
+  // название помещается слева от списка целиком, не больше 9.5vw и 160px
   function fit() {
     const list = hero.querySelector('.mat__list'), pad = parseFloat(getComputedStyle(hero.querySelector('h1')).left);
     const room = innerWidth > 760 ? list.getBoundingClientRect().left - pad * 2 : innerWidth - pad * 2;
-    name.style.fontSize = '100px';
-    const w = name.scrollWidth;
-    name.style.fontSize = Math.min(innerWidth * .135, 100 * room / w) + 'px';
+    // один размер для всех четырёх названий: считаем по самому длинному, чтобы шрифт не прыгал
+    const probe = name.cloneNode(); probe.removeAttribute('aria-live'); probe.style.cssText = 'position:absolute;visibility:hidden;font-size:100px;left:0;bottom:0';
+    hero.appendChild(probe);
+    let w = 0; shots.forEach(sh => { probe.textContent = sh.dataset.name; w = Math.max(w, probe.scrollWidth); });
+    probe.remove();
+    name.style.fontSize = Math.min(innerWidth * (innerWidth > 760 ? .095 : .13), 160, 100 * room / w * .96) + 'px';
   }
   addEventListener('resize', fit);
+  fit();
   function show(n) {
     if (n !== cur) {
       shots.forEach((s, i) => s.classList.toggle('is-off', i === cur));
