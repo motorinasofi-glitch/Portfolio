@@ -12,7 +12,7 @@
   .top { mix-blend-mode: normal; color: var(--paper-ink); }
   .flute { position: relative; height: 240vh; }
   .flute__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(24px, 3vw, 56px); padding: var(--top-h) var(--pad) clamp(56px, 7vh, 80px); }
-  .flute__col { --h: min(78vh, 900px); position: relative; width: calc(var(--h) * .6667); height: var(--h); display: flex; gap: calc((1 - var(--e, 0)) * .9vw); }
+  .flute__col { --h: min(72vh, 860px); position: relative; width: calc(var(--h) * .6667); height: var(--h); display: flex; gap: calc((1 - var(--e, 0)) * .9vw); }
   .sl { flex: 1; height: 100%; background-image: url(https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?w=1400&q=80&auto=format&fit=crop); background-size: var(--W) var(--H); background-position: calc(var(--i) * var(--W) / -9) 0; background-repeat: no-repeat;
     border-radius: calc((1 - var(--e, 0)) * 999px); transform: translateY(calc(var(--off) * (1 - var(--e, 0)))) scaleY(calc(1 - (1 - var(--e, 0)) * .08)); will-change: transform; }
   .js:not(.is-in) .sl { transform: translateY(110vh); }
@@ -23,7 +23,7 @@
   .flute__act { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
   .flute .btn { background: var(--paper-ink); color: var(--paper); }
   .flute .btn:hover { background: var(--moss); }
-  .flute .credit { color: #6d685f; }
+  .flute .credit { color: #6d685f; font-size: 10px; }
   .switch { background: rgba(28,26,23,.86); }
   @media (max-width: 960px) {
     .flute { height: auto; }
@@ -62,7 +62,7 @@
 (function () {
   const root = document.documentElement, hero = document.getElementById('hero'), col = hero.querySelector('.flute__col');
   const N = 9, wide = matchMedia('(min-width: 961px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  col.innerHTML = Array.from({ length: N }, (_, i) => '<span class="sl" style="--i:' + i + ';--off:' + (Math.sin(i / (N - 1) * Math.PI * 2) * 9).toFixed(2) + 'vh"></span>').join('');
+  col.innerHTML = Array.from({ length: N }, (_, i) => '<span class="sl" style="--i:' + i + ';--off:' + (Math.sin(i / (N - 1) * Math.PI * 2) * 7).toFixed(2) + 'vh"></span>').join('');
   function size() { const r = col.getBoundingClientRect(); col.style.setProperty('--W', r.width + 'px'); col.style.setProperty('--H', r.height + 'px'); }
   let raf = 0;
   function frame() {
