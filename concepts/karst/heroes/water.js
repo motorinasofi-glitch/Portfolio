@@ -82,7 +82,7 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     // как object-fit: cover
     const ca = w / h, ia = img.naturalWidth / img.naturalHeight;
-    if (ca > ia) { gl.uniform2f(uScale, 1, ia / ca); gl.uniform2f(uOffset, 0, (1 - ia / ca) * .62); }
+    if (ca > ia) { gl.uniform2f(uScale, 1, ia / ca); gl.uniform2f(uOffset, 0, (1 - ia / ca) * .30); }
     else { gl.uniform2f(uScale, ca / ia, 1); gl.uniform2f(uOffset, (1 - ca / ia) / 2, 0); }
     gl.uniform1f(uStrength, innerWidth < 700 ? .045 : .03);
     grid();
