@@ -7,7 +7,7 @@
   <title>Карст — раковины из камня и смесители из латуни · концепт</title>
   <meta name="description" content="Концепт сайта мастерской авторской сантехники: раковины из цельного камня и смесители из латуни.">
   <meta name="author" content="Софья Моторина">
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -24,34 +24,30 @@
 </header>
 
 <main>
-  <!-- 1. Первый экран: каталожная карточка + фото с живой водой -->
-  <section class="hero" id="hero">
-    <div class="hero__text">
-      <p class="mono hero__kicker">Мастерская сантехники · каталог 2026</p>
-      <h1 class="hero__title">Раковины из&nbsp;цельного камня и&nbsp;смесители из&nbsp;латуни</h1>
-
-      <dl class="spec mono" aria-label="Модель на фото">
-        <div><dt>На фото</dt><dd>Б-04 «Литьё»</dd></div>
-        <div><dt>Материал</dt><dd>Литая бронза</dd></div>
-        <div><dt>Размер</dt><dd>460 × 460 × 150 мм</dd></div>
-        <div><dt>Цена</dt><dd>от 126 000 ₽</dd></div>
-      </dl>
-
-      <div class="hero__actions">
-        <a class="btn" href="#catalog"><span>Открыть каталог</span></a>
-        <a class="link" href="#order">Заказать по размерам</a>
+  <!-- 1. Первый экран: «карьер». Название выложено камнем, на прокрутке блоки расходятся и открывают раковину -->
+  <section class="quarry" id="hero">
+    <div class="quarry__stage">
+      <div class="word" aria-hidden="true">
+        <span class="b" style="--dx:-62;--dy:-38;--r:-9">К</span><span class="b" style="--dx:-34;--dy:46;--r:6">А</span><span class="b" style="--dx:0;--dy:-70;--r:-3">Р</span><span class="b" style="--dx:36;--dy:52;--r:8">С</span><span class="b" style="--dx:64;--dy:-34;--r:-7">Т</span>
+      </div>
+      <figure class="slot">
+        <img src="https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=1800&q=80&auto=format&fit=crop" alt="Каменная раковина-чаша на столешнице, рядом чёрный настенный смеситель" fetchpriority="high">
+      </figure>
+      <div class="quarry__copy">
+        <h1 class="quarry__title">Раковины, выточенные из&nbsp;цельного камня</h1>
+        <div class="quarry__row">
+          <dl class="spec mono" aria-label="Модель на фото">
+            <div><dt>Модель</dt><dd>К-01 «Глыба»</dd></div>
+            <div><dt>Камень</dt><dd>Серый известняк</dd></div>
+            <div><dt>Размер</dt><dd>600 × 420 × 160 мм</dd></div>
+          </dl>
+          <div class="quarry__actions">
+            <a class="btn" href="#catalog"><span>Открыть каталог</span></a>
+            <a class="link" href="#order">Заказать по размерам</a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <figure class="hero__media">
-      <div class="hero__frame">
-        <img class="hero__img" id="heroImg" crossorigin="anonymous"
-          src="https://images.unsplash.com/photo-1770941326576-eb1520695ec8?w=2000&q=80&auto=format&fit=crop"
-          alt="Вода льётся в бронзовую раковину">
-        <canvas class="hero__gl" id="water" aria-hidden="true"></canvas>
-      </div>
-      <figcaption class="mono hero__cap"><span>Проведите курсором по фото — по нему пойдёт рябь</span><span>Фото: Clay Banks / Unsplash</span></figcaption>
-    </figure>
   </section>
 
   <!-- 2. Каталог: сетка моделей с кодами, как в каталоге мастерской -->
@@ -60,15 +56,15 @@
       <h2 class="h2">Каталог</h2>
       <div class="tabs mono" role="tablist" aria-label="Фильтр каталога">
         <button class="tab is-on" data-f="all" role="tab" aria-selected="true">Всё <sup>6</sup></button>
-        <button class="tab" data-f="sink" role="tab" aria-selected="false">Раковины <sup>5</sup></button>
-        <button class="tab" data-f="tap" role="tab" aria-selected="false">Смесители <sup>1</sup></button>
+        <button class="tab" data-f="sink" role="tab" aria-selected="false">Раковины <sup>4</sup></button>
+        <button class="tab" data-f="tap" role="tab" aria-selected="false">Смесители <sup>2</sup></button>
       </div>
     </div>
 
     <ul class="grid">
       <li class="card" data-t="sink">
         <a href="#order">
-          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=900&q=80&auto=format&fit=crop" alt="Каменная раковина с чёрным матовым смесителем"></div>
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535431-1243b02c3b70?w=900&q=80&auto=format&fit=crop" alt="Каменная раковина-чаша с чёрным настенным смесителем"></div>
           <div class="card__meta mono"><span>К-01</span><span>от 148 000 ₽</span></div>
           <h3>Глыба</h3>
           <p>Серый известняк, 600 × 420 мм</p>
@@ -76,42 +72,42 @@
       </li>
       <li class="card" data-t="sink">
         <a href="#order">
-          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595515106965-fabf06244e92?w=900&q=80&auto=format&fit=crop" alt="Чёрная керамическая раковина со стальным смесителем"></div>
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595515106965-fabf06244e92?w=900&q=80&auto=format&fit=crop" alt="Встроенная раковина из чёрного камня"></div>
           <div class="card__meta mono"><span>К-02</span><span>от 92 000 ₽</span></div>
           <h3>Ночь</h3>
-          <p>Чёрная керамика, 500 × 380 мм</p>
+          <p>Чёрный базальт, 500 × 380 мм</p>
         </a>
       </li>
       <li class="card" data-t="sink">
         <a href="#order">
-          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1564518823771-494a12735793?w=900&q=80&auto=format&fit=crop" alt="Квадратная белая раковина с латунным смесителем"></div>
-          <div class="card__meta mono"><span>К-03</span><span>от 76 000 ₽</span></div>
-          <h3>Куб</h3>
-          <p>Белый литьевой камень, 400 × 400 мм</p>
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1770941326576-eb1520695ec8?w=900&q=80&auto=format&fit=crop" alt="Вода льётся в бронзовую раковину"></div>
+          <div class="card__meta mono"><span>Б-04</span><span>от 126 000 ₽</span></div>
+          <h3>Литьё</h3>
+          <p>Литая бронза, Ø 460 мм</p>
         </a>
       </li>
       <li class="card" data-t="tap">
         <a href="#order">
-          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1585145867968-1c84b521743a?w=900&q=80&auto=format&fit=crop" alt="Латунный смеситель над чёрной раковиной"></div>
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1771681744660-d3ff70bc24a2?w=900&q=80&auto=format&fit=crop" alt="Латунный смеситель над раковиной, рядом растение"></div>
           <div class="card__meta mono"><span>Л-01</span><span>от 54 000 ₽</span></div>
           <h3>Исток</h3>
           <p>Латунь без покрытия, вынос 180 мм</p>
         </a>
       </li>
-      <li class="card" data-t="sink">
+      <li class="card" data-t="tap">
         <a href="#order">
-          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535116-d0401260e7cf?w=900&q=80&auto=format&fit=crop" alt="Белая керамическая чаша на белой столешнице"></div>
-          <div class="card__meta mono"><span>К-04</span><span>от 68 000 ₽</span></div>
-          <h3>Чаша</h3>
-          <p>Белая глазурь, Ø 420 мм</p>
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1564518823771-494a12735793?w=900&q=80&auto=format&fit=crop" alt="Медный смеситель на мраморной столешнице"></div>
+          <div class="card__meta mono"><span>Л-02</span><span>от 61 000 ₽</span></div>
+          <h3>Медь</h3>
+          <p>Медь, вынос 160 мм</p>
         </a>
       </li>
       <li class="card" data-t="sink">
         <a href="#order">
-          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1596180741712-5c44787a3f9e?w=900&q=80&auto=format&fit=crop" alt="Коричнево-белая керамическая раковина"></div>
+          <div class="card__img"><img loading="lazy" src="https://images.unsplash.com/photo-1596180741712-5c44787a3f9e?w=900&q=80&auto=format&fit=crop" alt="Белая накладная раковина на консоли из ореха"></div>
           <div class="card__meta mono"><span>К-05</span><span>от 84 000 ₽</span></div>
-          <h3>Глина</h3>
-          <p>Обожжённая глина, 520 × 400 мм</p>
+          <h3>Полка</h3>
+          <p>Белый литьевой камень на консоли из ореха</p>
         </a>
       </li>
     </ul>
@@ -178,10 +174,10 @@
   <p class="credits">Фото с Unsplash:
     <a href="https://unsplash.com/@claybanks" target="_blank" rel="noopener">Clay Banks</a>,
     <a href="https://unsplash.com/@sanibell" target="_blank" rel="noopener">Sanibell BV</a>,
-    <a href="https://unsplash.com/@micheile" target="_blank" rel="noopener">micheile henderson</a></p>
+    <a href="https://unsplash.com/@micheile" target="_blank" rel="noopener">micheile henderson</a>,
+    <a href="https://unsplash.com/@ssdesignandphotography_" target="_blank" rel="noopener">Shay Sumner</a> (травертин в буквах)</p>
 </footer>
 
-<script src="water.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

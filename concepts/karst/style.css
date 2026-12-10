@@ -1,13 +1,16 @@
 /* © 2026 Софья Моторина. Карст — концепт сайта мастерской сантехники. Версия 2: каталожная подача. */
 :root {
-  /* цвет: известняк, бумага, графит и один холодный акцент «вода» */
-  --bg: #e7e3db;
-  --paper: #f1eee8;
-  --ink: #1e1d1b;
-  --mute: #625d56;
-  --line: #cbc5ba;
-  --water: #4f6571;
-  --water-tint: #b7c4c9;
+  /* цвет: мокрый сланец первого экрана, холодный светлый камень страницы, акцент — патина латуни */
+  --slate: #222a27;
+  --slate-ink: #e6e9e3;
+  --slate-mute: #a3ada7;
+  --bg: #e1e4de;
+  --paper: #eceee9;
+  --ink: #1b201e;
+  --mute: #56605b;
+  --line: #c3c9c3;
+  --water: #2c6656;
+  --water-tint: #a8c6bb;
   /* шрифты: Geologica (заголовки и текст) + Martian Mono (коды, цены, размеры, кнопки); файлы в fonts/ */
   --sans: 'Geologica', system-ui, sans-serif;
   --mono: 'Martian Mono', ui-monospace, monospace;
@@ -39,44 +42,46 @@ sup { font: 400 .62em/1 var(--mono); vertical-align: .55em; margin-left: .15em; 
 :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
 
 /* ---------- шапка ---------- */
-.top { position: sticky; top: 0; z-index: 20; height: var(--top-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--pad); background: var(--bg); border-bottom: 1px solid var(--line); }
+.top { position: relative; z-index: 20; height: var(--top-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--pad); background: var(--slate); color: var(--slate-ink); }
 .brand { font: 500 24px/1 var(--sans); letter-spacing: -.05em; }
 .nav { display: flex; gap: clamp(20px, 2.6vw, 44px); font-size: 15px; font-weight: 400; letter-spacing: -.01em; }
-.nav a:hover, .cart:hover { color: var(--water); }
+.nav a:hover, .cart:hover { color: var(--water-tint); }
 .cart { justify-self: end; }
 
-/* ---------- первый экран ---------- */
-.hero { display: grid; grid-template-columns: minmax(340px, 5fr) 7fr; gap: var(--gap); height: calc(100svh - var(--top-h)); min-height: 600px; padding: var(--gap) var(--pad) var(--pad); }
-.hero__text { display: flex; flex-direction: column; padding: 8px 0 0; }
-.hero__kicker { color: var(--mute); }
-.hero__title { margin-top: auto; font: 400 var(--fs-h1)/.95 var(--sans); letter-spacing: -.055em; max-width: 10.5em; text-wrap: balance; }
-.spec { margin-top: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--ink); }
-.spec div { display: grid; grid-template-columns: 9em 1fr; padding: 9px 0; border-bottom: 1px solid var(--line); }
+/* ---------- первый экран: карьер ---------- */
+.quarry { position: relative; height: 260vh; background: var(--slate); color: var(--slate-ink); }
+.quarry__stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+.word { position: relative; z-index: 1; align-self: center; display: flex; justify-content: space-between; padding: 0 var(--pad); font: 800 var(--word-fs, 28vw)/.8 var(--sans); letter-spacing: -.04em; user-select: none; }
+/* у каждой буквы свой кусок одной фотографии травертина: в покое блоки складываются в цельную плиту */
+.b { display: block; padding: .04em 0 .02em; background: #8d968f url(https://images.unsplash.com/photo-1780633006215-e026bf7eb34a?w=2000&q=70&auto=format&fit=crop) var(--bx, 0) center / var(--bw, 100vw) auto no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent;
+  transform: translate(calc(var(--dx) * var(--p, 0) * 1vw), calc(var(--dy) * var(--p, 0) * 1vh)) rotate(calc(var(--r) * var(--p, 0) * 1deg)); will-change: transform; }
+.slot { position: absolute; z-index: 2; inset: 0 0 var(--copy-h, 200px) 0; margin: 0; overflow: hidden; clip-path: inset(var(--ct, 8%) var(--cx, 43%) var(--cb, 8%) var(--cx, 43%)); will-change: clip-path; }
+.slot img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.25 - var(--p, 0) * .25)); }
+.quarry__copy { position: relative; z-index: 3; padding: 20px var(--pad) clamp(20px, 3vw, 36px); background: var(--slate); }
+.quarry__copy { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; }
+.quarry__title { font: 400 clamp(2rem, 3.4vw, 3.6rem)/.95 var(--sans); letter-spacing: -.04em; max-width: 12em; text-wrap: balance; }
+.quarry__row { display: grid; gap: 18px; }
+.spec { border-top: 1px solid var(--ink); }
+.spec div { display: grid; grid-template-columns: 8em 1fr; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .spec dt { color: var(--mute); }
-.hero__actions { display: flex; align-items: center; gap: 28px; margin-top: clamp(24px, 3vw, 40px); }
+.quarry .spec { margin: 0; border-top: 1px solid var(--slate-ink); }
+.quarry .spec div { border-bottom-color: rgba(230,233,227,.2); }
+.quarry .spec dt { color: var(--slate-mute); }
+.quarry__actions { display: flex; align-items: center; gap: 28px; }
+.quarry .btn { background: var(--slate-ink); border-color: var(--slate-ink); color: var(--slate); }
+.quarry .btn:hover { color: var(--slate); }
+.quarry .link:hover { color: var(--water-tint); }
 
-.hero__media { margin: 0; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-.hero__frame { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--paper); }
-.hero__img, .hero__gl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero__gl { opacity: 0; cursor: crosshair; }
-.has-gl .hero__gl { opacity: 1; }
-.has-gl .hero__img { visibility: hidden; }
-.hero__cap { display: flex; justify-content: space-between; gap: 16px; color: var(--mute); }
-
-/* вход первого экрана: фото «наполняется» снизу, как уровень воды; текст появляется по очереди */
-.js .hero__frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.5s var(--io) .15s; }
-.js .hero__text > *, .js .spec div, .js .hero__cap { opacity: 0; transform: translateY(12px); transition: opacity .8s var(--out), transform .9s var(--out); }
-.is-in .hero__frame { clip-path: inset(0 0 0 0); }
-.is-in .hero__text > *, .is-in .spec div, .is-in .hero__cap { opacity: 1; transform: none; }
-.is-in .hero__kicker { transition-delay: .2s; }
-.is-in .hero__title { transition-delay: .35s; }
-.is-in .spec { transition-delay: .5s; }
-.is-in .spec div:nth-child(1) { transition-delay: .6s; }
-.is-in .spec div:nth-child(2) { transition-delay: .67s; }
-.is-in .spec div:nth-child(3) { transition-delay: .74s; }
-.is-in .spec div:nth-child(4) { transition-delay: .81s; }
-.is-in .hero__actions { transition-delay: .95s; }
-.is-in .hero__cap { transition-delay: 1.4s; }
+/* вход: камень распиливают сверху вниз, затем в плите прорезается окно */
+.js .b { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--io); }
+.js .b:nth-child(2) { transition-delay: .08s; } .js .b:nth-child(3) { transition-delay: .16s; }
+.js .b:nth-child(4) { transition-delay: .24s; } .js .b:nth-child(5) { transition-delay: .32s; }
+.is-in .b { clip-path: inset(-10% -10% -10% -10%); }
+.js:not(.is-cut) .slot { clip-path: inset(50% 50% 50% 50%); }
+.js.is-cut .slot { transition: clip-path 1.2s var(--io); }
+.js .quarry__copy > * { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--out) 1.1s, transform .9s var(--out) 1.1s; }
+.is-in .quarry__copy > * { opacity: 1; transform: none; }
+.is-in .quarry__row { transition-delay: 1.25s; }
 
 /* ---------- кнопки ---------- */
 .btn { position: relative; display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 400 12px/1 var(--mono); letter-spacing: -.01em; cursor: pointer; overflow: hidden; isolation: isolate; transition: color .45s var(--out); }
@@ -91,7 +96,7 @@ sup { font: 400 .62em/1 var(--mono); vertical-align: .55em; margin-left: .15em; 
 .link:hover { color: var(--water); }
 
 /* ---------- общие секции ---------- */
-section:not(.hero) { padding: var(--sec) var(--pad) 0; }
+section:not(.quarry) { padding: var(--sec) var(--pad) 0; }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 16px; margin-bottom: var(--gap); border-bottom: 1px solid var(--ink); }
 .h2 { font: 400 var(--fs-h2)/.95 var(--sans); letter-spacing: -.05em; }
 .sec-note { max-width: 34em; color: var(--mute); }
@@ -148,11 +153,13 @@ section:not(.hero) { padding: var(--sec) var(--pad) 0; }
 @media (max-width: 960px) {
   .top { grid-template-columns: 1fr auto; }
   .nav { display: none; }
-  .hero { grid-template-columns: 1fr; height: auto; min-height: 0; }
-  .hero__media { order: -1; }
-  .hero__frame { flex: none; aspect-ratio: 4 / 5; max-height: 62svh; width: 100%; }
-  .hero__title { margin-top: 20px; }
-  .hero__cap span:first-child { display: none; }
+  .quarry { height: auto; }
+  .quarry__stage { position: static; height: auto; display: block; }
+  .word { padding: 28px var(--pad) 0; }
+  .slot { position: relative; inset: auto; margin: 18px var(--pad) 0; aspect-ratio: 4 / 5; clip-path: none !important; }
+  .slot img { transform: none; }
+  .quarry__copy { grid-template-columns: 1fr; }
+  .quarry__actions { flex-wrap: wrap; }
   .grid { grid-template-columns: 1fr 1fr; gap: 36px 14px; }
   .sw-groups, .order { grid-template-columns: 1fr; }
   .sec-head { flex-direction: column; align-items: flex-start; }
@@ -165,8 +172,8 @@ section:not(.hero) { padding: var(--sec) var(--pad) 0; }
   .grid { gap: 28px 10px; }
   .card h3 { font-size: 19px; }
   .card p { font-size: 14px; }
-  .hero__actions { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+.cut-done .slot { transition: none !important; }
