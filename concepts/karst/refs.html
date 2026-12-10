@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 32px clamp(16px, 3vw, 48px) 64px; background: #e7e3db; color: #1e1d1b; font: 300 16px/1.5 'Geologica', sans-serif; }
+  body { margin: 0; padding: 32px clamp(16px, 3vw, 48px) 64px; background: #e1e4de; color: #1b201e; font: 300 16px/1.5 'Geologica', sans-serif; }
   h1 { margin: 0 0 8px; font-weight: 400; font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.055em; }
   .lead { max-width: 46em; color: #4a4640; margin: 0 0 40px; }
   .mono { font: 400 11px/1.5 'Martian Mono', monospace; letter-spacing: -.01em; }
@@ -23,14 +23,43 @@
   .out { margin-top: 48px; max-width: 46em; }
   .out h2 { font-weight: 400; font-size: 28px; letter-spacing: -.04em; margin: 0 0 12px; }
   .note { margin-top: 32px; color: #625d56; }
+  .heroref { margin: 0 0 64px; }
+  .heroref h2, .h2b { font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -.04em; margin: 0 0 12px; }
+  .heroref h3 { font-weight: 500; font-size: 22px; letter-spacing: -.03em; margin: 40px 0 12px; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid #c3c9c3; }
+  .shots figcaption { margin-top: 8px; font-size: 15px; color: #3d4541; }
+  .shots i { font-style: normal; color: #2c6656; }
+  @media (max-width: 800px) { .shots, .shots.three { grid-template-columns: 1fr; } }
   @media (max-width: 800px) { thead { display: none; } tr { display: grid; padding: 16px 0; border-bottom: 1px solid #cbc5ba; } td { border: 0; padding: 3px 0; width: auto !important; } }
 </style>
 </head>
 <body>
   <p class="mono">Карст · концепт · работа с референсами</p>
-  <h1>10 сайтов с Awwwards и что из них взято</h1>
+  <h1>Откуда взяты идеи «Карста»</h1>
   <p class="lead">Отбирала сайты брендов сантехники, камня, керамики и мебели с наградами Awwwards (SOTD — сайт дня, SOTM — сайт месяца, HM — почётное упоминание). У каждого взят один конкретный приём, без копирования облика. В последней колонке указано, где этот приём на «Карсте».</p>
 
+  <section class="heroref">
+    <h2>Первый экран: откуда идея</h2>
+    <p class="lead">Новый первый экран называется «Карьер». Название бренда выложено пятью каменными блоками, и у каждой буквы свой кусок одной фотографии травертина. В плите прорезано узкое окно, а при прокрутке блоки расходятся и окно открывает раковину целиком. Так показано, как делают продукт: из цельного камня выходит чаша. Ниже четыре сайта, которые я открыла и посмотрела вживую.</p>
+    <div class="shots">
+      <figure><img src="refs/monolith.jpg" alt="Первый экран Monolith: огромные буквы, похожие на каменные блоки"><figcaption><b>Monolith</b> (SOTD 2024). Название набрано буквами-глыбами во всю ширину. <i>Взято:</i> слово «Карст» как массив камня на весь экран.</figcaption></figure>
+      <figure><img src="refs/duten.jpg" alt="Первый экран Duten: смесители в разных отделках парят в кадре"><figcaption><b>Duten</b> (SOTD 2024). Смесители проявляются из размытия и парят под углом. <i>Взято:</i> предмет как главный герой экрана и движение под небольшим наклоном.</figcaption></figure>
+      <figure><img src="refs/floema.jpg" alt="Первый экран Floema: изделия летят из глубины к зрителю"><figcaption><b>Floema</b> (SOTM 2026). Фото изделий летят из глубины экрана к зрителю. <i>Взято:</i> прокрутка двигает объекты в пространстве, а не просто листает страницу.</figcaption></figure>
+      <figure><img src="refs/gufram.jpg" alt="Первый экран Gufram: вырезанные предметы разбросаны вокруг логотипа"><figcaption><b>Gufram</b> (SOTD 2025). Изделия разлетаются вокруг логотипа. <i>Взято:</i> блоки-буквы расходятся в разные стороны с поворотом.</figcaption></figure>
+    </div>
+    <h3>Что получилось</h3>
+    <div class="shots three">
+      <figure><img src="refs/v4-hero-0.jpg" alt="Карст, начало: слово из камня и узкое окно с раковиной"><figcaption>Загрузка: буквы «распиливают» сверху вниз, затем в плите прорезается окно.</figcaption></figure>
+      <figure><img src="refs/v4-hero-1.jpg" alt="Карст, середина прокрутки: блоки расходятся"><figcaption>Прокрутка: блоки расходятся, окно растёт.</figcaption></figure>
+      <figure><img src="refs/v4-hero-2.jpg" alt="Карст, конец: раковина из камня на весь экран"><figcaption>Конец: раковина «Глыба» на весь экран, рядом паспорт модели.</figcaption></figure>
+    </div>
+    <p class="note mono">Проверено по правилам Impeccable: нет надписи-кикера над заголовком, нет кремового фона с антиквой, моноширинный шрифт только для размеров и цен, одна главная анимация вместо эффектов на каждом блоке, цвет взят из материала (мокрый сланец и патина латуни), фото проверены глазами.</p>
+  </section>
+
+  <h2 class="h2b">10 сайтов: приёмы для остальной страницы</h2>
   <table>
     <thead class="mono"><tr><th>№</th><th>Сайт</th><th>Приём</th><th>Где на «Карсте»</th></tr></thead>
     <tbody>
@@ -39,7 +68,7 @@
         <td class="where">Раздел <a href="index.html#finishes">«Отделки»</a>: образцы камня T-1…T-4 и латуни L-1…L-3 с названиями.</td></tr>
       <tr><td class="mono">02</td><td class="site"><a href="https://water.falmec.com/" target="_blank" rel="noopener">Water by Falmec</a><span class="mono">Вода и кухня · SOTD 2023</span></td>
         <td class="take">Всего два цвета, один из них холодный серо-голубой цвет воды.</td>
-        <td class="where">Палитра: известняк + графит и один акцент «вода» #4f6571. Им окрашены <a href="index.html">кнопка при наведении</a> и ссылки.</td></tr>
+        <td class="where">Палитра из двух полей: мокрый сланец первого экрана и светлый холодный камень страницы, плюс акцент цвета патины латуни для ссылок и наведения.</td></tr>
       <tr><td class="mono">03</td><td class="site"><a href="https://www.thewatermarkcollection.com/" target="_blank" rel="noopener">The Watermark Collection</a><span class="mono">Латунные смесители · номинант 2024</span></td>
         <td class="take">Одна фраза «любая отделка на любой модели» вместо десятков одинаковых карточек.</td>
         <td class="where">Подзаголовок раздела <a href="index.html#finishes">«Отделки»</a>: «Любую раковину делаем в любом из четырёх камней…».</td></tr>
@@ -57,7 +86,7 @@
         <td class="where">Текст и кнопки графитом #1e1d1b, фон цвета известняка #e7e3db, а не белый.</td></tr>
       <tr><td class="mono">08</td><td class="site"><a href="https://kevalaceramics.com/" target="_blank" rel="noopener">Kevala Ceramics</a><span class="mono">Керамика · HM 2024</span></td>
         <td class="take">Сухие архивные подписи к фото: «объект / год».</td>
-        <td class="where">Подпись под фото на <a href="index.html">первом экране</a>: «Фото: Clay Banks / Unsplash».</td></tr>
+        <td class="where">Сухие подписи в карточках каталога: код, материал, размер. Авторы фото собраны в подвале.</td></tr>
       <tr><td class="mono">09</td><td class="site"><a href="https://gufram.it/en/" target="_blank" rel="noopener">Gufram</a><span class="mono">Мебель · SOTD 2025</span></td>
         <td class="take">Отделка входит в имя варианта модели.</td>
         <td class="where">Отделки с кодами T-1…L-3, их можно указать вместе с моделью: «Глыба, T-3».</td></tr>
@@ -69,9 +98,9 @@
 
   <div class="out">
     <h2>Общий вывод</h2>
-    <p>Ни один из десяти сайтов не делает «премиум» через тёмный фон, латунь и курсив в заголовке, как было в первой версии. Все они говорят языком каталога: светлый фон, коды, отделки, размеры и цена. Поэтому «Карст» перестроен в каталог мастерской, а вау-эффект оставлен один: живая вода на фото первого экрана.</p>
+    <p>Ни один из десяти сайтов не делает «премиум» через тёмный фон, латунь и курсив в заголовке. Все они говорят языком каталога: коды, отделки, размеры и цена. Поэтому страница ниже первого экрана — это каталог мастерской, а вау-эффект один: каменные блоки на первом экране.</p>
   </div>
 
-  <p class="note mono">Сайты изучены по коду страниц и описаниям на Awwwards. Скриншотов пока нет: у сервера нет доступа к этим сайтам.</p>
+  <p class="note mono">Первые экраны Monolith, Duten, Floema и Gufram сняты в браузере 10 декабря 2026. Остальные сайты изучены по коду страниц и описаниям на Awwwards.</p>
 </body>
 </html>
