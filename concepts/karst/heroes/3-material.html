@@ -18,7 +18,8 @@
   .mat h1 { position: absolute; z-index: 3; top: calc(var(--top-h) + clamp(16px, 4vh, 48px)); left: var(--pad); font: 500 clamp(1.7rem, 2.8vw, 3rem)/1 var(--sans); letter-spacing: -.045em; max-width: 13ch; }
   .mat__act { position: absolute; z-index: 3; top: calc(var(--top-h) + clamp(16px, 4vh, 48px)); right: var(--pad); display: flex; align-items: center; gap: 28px; }
   .mat__name { position: absolute; z-index: 3; left: var(--pad); bottom: clamp(96px, 12vh, 128px); font: 800 clamp(2.4rem, 9.5vw, 10rem)/1 var(--sans); letter-spacing: -.055em; white-space: nowrap; }
-  .mat__name .ch { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em 0 .2em; margin-bottom: -.2em; }
+  /* обрезаем букву только снизу (для въезда), по бокам и сверху даём запас: при плотной разрядке хвосты «ь», «й» выходят за ячейку */
+  .mat__name .ch { display: inline-block; vertical-align: top; padding: .06em 0 .2em; margin-bottom: -.2em; clip-path: inset(-.5em -.3em 0 -.3em); }
   .mat__name .ch i { display: block; font-style: normal; animation: up .8s var(--out) both; animation-delay: calc(var(--i) * 28ms); }
   @keyframes up { from { transform: translateY(125%); } }
   .mat__list { position: absolute; z-index: 3; right: var(--pad); bottom: clamp(96px, 12vh, 128px); width: min(300px, 30vw); list-style: none; margin: 0; padding: 0; }
@@ -81,7 +82,7 @@
     hero.appendChild(probe);
     let w = 0; shots.forEach(sh => { probe.textContent = sh.dataset.name; w = Math.max(w, probe.scrollWidth); });
     probe.remove();
-    name.style.fontSize = Math.min(innerWidth * (innerWidth > 760 ? .095 : .13), 160, 100 * room / w * .96) + 'px';
+    name.style.fontSize = Math.min(innerWidth * (innerWidth > 760 ? .095 : .13), 160, 100 * room / (w + 12) * .94) + 'px';
   }
   addEventListener('resize', fit);
   fit();
