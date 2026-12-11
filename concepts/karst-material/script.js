@@ -71,3 +71,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((e, i) => { e.style.transitionDelay = (e.classList.contains('card') ? (i % 3) * 80 : 0) + 'ms'; io.observe(e); });
 })();
+
+/* лёгкая защита: картинки не перетаскиваются и не сохраняются через правый клик */
+document.addEventListener('contextmenu', e => { if (e.target.closest('img, figure, .card__img')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
