@@ -1,0 +1,175 @@
+/* © 2026 Софья Моторина. Карст — концепт сайта мастерской каменной сантехники. Версия «Материал». */
+:root {
+  /* цвет: тёмный тёплый камень первого экрана и заявки, светлый известняк для каталога; акцент — латунь */
+  --dark: #171512;
+  --dark-2: #211e1a;
+  --ink: #ece9e2;
+  --ink-mute: #b6b1a6;
+  --paper: #e9e6df;
+  --paper-2: #dfdbd2;
+  --paper-ink: #1c1a17;
+  --paper-mute: #5f5a51;
+  --line: #c9c3b8;
+  --line-dark: rgba(236,233,226,.22);
+  --brass: #c7a35c;
+  /* шрифты: Geologica (заголовки и текст) + Martian Mono (коды, цены, кнопки) */
+  --sans: 'Geologica', system-ui, sans-serif;
+  --mono: 'Martian Mono', ui-monospace, monospace;
+  --fs-h2: clamp(2.2rem, 4.2vw, 4.4rem);
+  --fs-body: 16px;
+  --fs-mono: 11px;
+  --pad: clamp(16px, 2.2vw, 32px);
+  --gap: clamp(16px, 1.6vw, 24px);
+  --sec: clamp(88px, 10vw, 160px);
+  --top-h: 64px;
+  --out: cubic-bezier(.22, 1, .36, 1);
+  --io: cubic-bezier(.65, 0, .35, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--paper-ink); font: 300 var(--fs-body)/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ul { margin: 0; }
+button { font: inherit; color: inherit; }
+.mono { font: 400 var(--fs-mono)/1.5 var(--mono); letter-spacing: -.01em; }
+sup { font: 400 .62em/1 var(--mono); vertical-align: .55em; margin-left: .15em; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+/* ---------- шапка ---------- */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--top-h); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--pad); color: #ece9e2; mix-blend-mode: difference; }
+.brand { font: 500 24px/1 var(--sans); letter-spacing: -.05em; }
+.nav { display: flex; gap: clamp(20px, 2.6vw, 44px); font-size: 15px; font-weight: 400; letter-spacing: -.01em; }
+.cart { justify-self: end; }
+
+/* ---------- кнопки ---------- */
+.btn { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--paper-ink); color: var(--paper); font: 400 var(--fs-mono)/1 var(--mono); text-transform: uppercase; letter-spacing: .02em; cursor: pointer; transition: background .3s, color .3s; }
+.btn:hover { background: var(--brass); color: var(--paper-ink); }
+.btn--light { background: var(--ink); color: var(--dark); }
+.link { font: 400 var(--fs-mono)/1 var(--mono); text-transform: uppercase; letter-spacing: .02em; border-bottom: 1px solid currentColor; padding-bottom: 4px; transition: color .3s; }
+.link:hover { color: var(--brass); }
+
+/* ---------- первый экран: материал ---------- */
+.mat { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: var(--dark); color: var(--ink); }
+.mat__shot { position: absolute; inset: 0; margin: 0; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--io); }
+.mat__shot.is-on { clip-path: inset(0); z-index: 1; }
+.mat__shot.is-off { clip-path: inset(0); z-index: 0; transition: none; }
+.mat__shot img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 6s linear; }
+.mat__shot.is-on img { transform: scale(1); }
+.mat::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(12,11,9,.55) 0, rgba(12,11,9,0) 26%, rgba(12,11,9,0) 50%, rgba(12,11,9,.8) 100%); }
+.mat h1 { position: absolute; z-index: 3; top: calc(var(--top-h) + clamp(16px, 4vh, 48px)); left: var(--pad); font: 500 clamp(1.7rem, 2.8vw, 3rem)/1 var(--sans); letter-spacing: -.045em; max-width: 13ch; }
+.mat__act { position: absolute; z-index: 3; top: calc(var(--top-h) + clamp(16px, 4vh, 48px)); right: var(--pad); display: flex; align-items: center; gap: 28px; }
+.mat__name { position: absolute; z-index: 3; left: var(--pad); bottom: clamp(56px, 8vh, 88px); font: 800 clamp(2.4rem, 9.5vw, 10rem)/1 var(--sans); letter-spacing: -.055em; white-space: nowrap; }
+/* букву режем только снизу (для въезда); по бокам и сверху запас, чтобы хвосты «ь», «й» не срезались */
+.mat__name .ch { display: inline-block; vertical-align: top; padding: .06em 0 .2em; margin-bottom: -.2em; clip-path: inset(-.5em -.3em 0 -.3em); }
+.mat__name .ch i { display: block; font-style: normal; animation: up .8s var(--out) both; animation-delay: calc(var(--i) * 28ms); }
+@keyframes up { from { transform: translateY(125%); } }
+.mat__list { position: absolute; z-index: 3; right: var(--pad); bottom: clamp(56px, 8vh, 88px); width: min(300px, 30vw); list-style: none; padding: 0; }
+.mat__list button { display: grid; grid-template-columns: 28px 1fr; width: 100%; padding: 12px 0 10px; background: none; border: 0; border-top: 1px solid var(--line-dark); color: var(--ink-mute); text-align: left; cursor: pointer; position: relative; font: 400 15px/1.2 var(--sans); letter-spacing: -.01em; }
+.mat__list button .mono { padding-top: 2px; }
+.mat__list button[aria-pressed="true"] { color: var(--ink); }
+.mat__list button::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--ink); }
+.mat__list button[aria-pressed="true"]::before { animation: bar var(--dur, 5s) linear forwards; }
+.paused .mat__list button[aria-pressed="true"]::before { animation-play-state: paused; }
+@keyframes bar { to { width: 100%; } }
+.mat__credit { position: absolute; z-index: 3; left: var(--pad); bottom: 22px; font: 400 10px/1.4 var(--mono); color: var(--ink-mute); }
+.mat__credit a { border-bottom: 1px solid; }
+
+/* ---------- общие секции ---------- */
+.sec { padding: var(--sec) var(--pad) 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 16px; margin-bottom: var(--gap); border-bottom: 1px solid var(--paper-ink); }
+.h2 { font: 500 var(--fs-h2)/.95 var(--sans); letter-spacing: -.05em; }
+.sec-note { max-width: 34em; color: var(--paper-mute); }
+
+/* ---------- тезис ---------- */
+.thesis { padding: var(--sec) var(--pad) 0; display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap); }
+.thesis p { font: 400 clamp(1.6rem, 3vw, 3rem)/1.08 var(--sans); letter-spacing: -.04em; max-width: 22ch; text-wrap: balance; }
+.thesis p.mono { font: 400 var(--fs-mono)/1.5 var(--mono); letter-spacing: -.01em; text-transform: uppercase; color: var(--paper-mute); padding-top: 1.2em; }
+
+/* ---------- каталог ---------- */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; cursor: pointer; }
+.tab:hover { border-color: var(--paper-ink); }
+.tab.is-on { background: var(--paper-ink); border-color: var(--paper-ink); color: var(--paper); }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px var(--gap); }
+.card[hidden] { display: none; }
+.card__img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
+.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--out); }
+.card a:hover .card__img img { transform: scale(1.04); }
+.card__meta { display: flex; justify-content: space-between; padding-top: 12px; color: var(--paper-mute); }
+.card h3 { margin-top: 6px; font: 500 24px/1.1 var(--sans); letter-spacing: -.035em; }
+.card p { font-size: 14px; color: var(--paper-mute); }
+
+/* ---------- отделки: та же шторка, что на первом экране ---------- */
+.fin { display: grid; grid-template-columns: 5fr 4fr; gap: var(--gap) clamp(32px, 5vw, 80px); align-items: start; }
+.fin__view { position: relative; aspect-ratio: 1 / 1; max-height: 82vh; overflow: hidden; background: var(--dark); }
+.fin__view figure { position: absolute; inset: 0; margin: 0; clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--io); }
+.fin__view figure.is-on { clip-path: inset(0); z-index: 1; }
+.fin__view figure.is-off { clip-path: inset(0); z-index: 0; transition: none; }
+.fin__view img { width: 100%; height: 100%; object-fit: cover; }
+.fin__view figcaption { position: absolute; left: 16px; bottom: 14px; z-index: 2; font: 400 10px/1.4 var(--mono); color: var(--ink); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.sw-title { color: var(--paper-mute); margin: 0 0 12px; }
+.sw-list { list-style: none; padding: 0; margin-bottom: 40px; }
+.sw { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 16px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
+.sw-list li:last-child .sw { border-bottom: 1px solid var(--line); }
+.sw i { width: 44px; height: 44px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); transition: transform .4s var(--out); }
+.sw b { font-weight: 400; font-size: 20px; letter-spacing: -.03em; }
+.sw span { color: var(--paper-mute); }
+button.sw:hover i, button.sw[aria-pressed="true"] i { transform: scale(1.12); }
+button.sw[aria-pressed="true"] b { font-weight: 500; }
+div.sw { cursor: default; }
+
+/* ---------- как заказать ---------- */
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-weight: 400; color: var(--paper-mute); padding: 0 16px 12px 0; }
+.table td { padding: 20px 16px 20px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.table td:first-child { width: 22%; font-size: 24px; font-weight: 400; letter-spacing: -.035em; }
+.table td:first-child .mono { display: block; color: var(--paper-mute); margin-bottom: 4px; }
+.table td:nth-child(2) { width: 42%; }
+.table td:last-child { color: var(--paper-mute); }
+
+/* ---------- заявка: снова тёмный камень ---------- */
+.order { margin-top: var(--sec); padding: var(--sec) var(--pad); background: var(--dark); color: var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap) 64px; align-items: start; }
+.order .sec-note { margin-top: 18px; color: var(--ink-mute); }
+.form { display: grid; gap: 22px; }
+.form label { display: grid; gap: 6px; }
+.form label span { color: var(--ink-mute); }
+.form input { width: 100%; padding: 8px 0 10px; border: 0; border-bottom: 1px solid var(--line-dark); border-radius: 0; background: transparent; color: var(--ink); font: 300 22px/1.3 var(--sans); letter-spacing: -.02em; }
+.form input:focus { outline: none; border-color: var(--brass); }
+.form .btn { justify-self: start; }
+.form__ok { display: none; color: var(--brass); }
+.form.is-sent .form__ok { display: block; }
+
+/* ---------- подвал ---------- */
+.foot { display: flex; justify-content: space-between; gap: 24px; padding: 20px var(--pad) 28px; background: var(--dark); color: var(--ink-mute); border-top: 1px solid var(--line-dark); font-size: 13px; }
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+.foot a:hover { color: var(--ink); }
+
+/* ---------- появление блоков ---------- */
+.js .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--out), transform 1s var(--out); }
+.js .rv.is-in { opacity: 1; transform: none; }
+
+/* ---------- адаптив ---------- */
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .top { grid-template-columns: 1fr auto; }
+  .thesis, .fin, .order { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 36px 14px; }
+  .sec-head { flex-direction: column; align-items: flex-start; }
+  .table thead { display: none; }
+  .table tr { display: grid; padding: 14px 0; border-top: 1px solid var(--line); }
+  .table td { width: auto !important; border: 0; padding: 2px 0; }
+  .foot { flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .mat__act { top: auto; right: auto; left: var(--pad); bottom: 230px; }
+  .mat__name { bottom: 300px; }
+  .mat__list { left: var(--pad); right: var(--pad); width: auto; bottom: 52px; }
+}
+@media (max-width: 520px) {
+  .grid { gap: 28px 10px; }
+  .card h3 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; transition-delay: 0s !important; }
+}
