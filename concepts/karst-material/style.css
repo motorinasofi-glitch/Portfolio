@@ -101,8 +101,8 @@ sup { font: 400 .62em/1 var(--mono); vertical-align: .55em; margin-left: .15em; 
 .card p { font-size: 14px; color: var(--paper-mute); }
 
 /* ---------- отделки: та же шторка, что на первом экране ---------- */
-.fin { display: grid; grid-template-columns: 5fr 4fr; gap: var(--gap) clamp(32px, 5vw, 80px); align-items: start; }
-.fin__view { position: relative; aspect-ratio: 1 / 1; max-height: 82vh; overflow: hidden; background: var(--dark); }
+.fin { display: grid; grid-template-columns: 3fr 2fr; gap: var(--gap) clamp(32px, 5vw, 80px); align-items: start; }
+.fin__view { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--dark); }
 .fin__view figure { position: absolute; inset: 0; margin: 0; clip-path: inset(100% 0 0 0); transition: clip-path 1s var(--io); }
 .fin__view figure.is-on { clip-path: inset(0); z-index: 1; }
 .fin__view figure.is-off { clip-path: inset(0); z-index: 0; transition: none; }
