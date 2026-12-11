@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карст — вариант 2 «Ниша»</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="heroes.css">
+<style>
+  /* фото открывается из узкой щели света: щель стоит ровно там, где на снимке подсвечен камень в нише */
+  .niche { position: relative; height: 240vh; background: var(--dark); }
+  .niche__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+  .niche { --sx: 66%; }
+  .niche__photo { position: absolute; inset: 0; margin: 0; clip-path: inset(var(--ct, 0%) max(0px, calc(100% - var(--sx) - var(--half, 2.4vw))) var(--ct, 0%) max(0px, calc(var(--sx) - var(--half, 2.4vw)))); will-change: clip-path; }
+  .niche__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; transform: scale(calc(1.18 - var(--e, 0) * .18)); }
+  .js:not(.is-in) .niche__photo { --ct: 50%; }
+  .js.is-in .niche__photo { transition: clip-path 1.4s var(--io); }
+  .js.is-done .niche__photo { transition: none; }
+  .niche h1 { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-columns: var(--sx) 1fr; align-items: center; font: 500 var(--fs-h1)/.98 var(--sans); letter-spacing: -.045em; pointer-events: none; }
+  .niche h1 span { display: block; padding: 0 calc(var(--half, 2.4vw) + 2.4vw); opacity: calc(1 - var(--e, 0) * 1.6); }
+  .niche h1 span:first-child { text-align: right; transform: translateX(calc(var(--e, 0) * -30vw)); }
+  .niche h1 span:last-child { transform: translateX(calc(var(--e, 0) * 30vw)); }
+  .js:not(.is-in) .niche h1 span { opacity: 0; }
+  .js.is-in:not(.is-done) .niche h1 span { transition: opacity 1s .6s; }
+  .niche__bar { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: clamp(72px, 9vh, 104px); display: flex; justify-content: space-between; align-items: end; gap: 24px; opacity: var(--bar, 0); transform: translateY(calc((1 - var(--bar, 0)) * 20px)); }
+  .niche__bar p { font: 500 clamp(1.6rem, 2.6vw, 2.8rem)/1.02 var(--sans); letter-spacing: -.04em; max-width: 14ch; }
+  .niche__bar div { display: flex; align-items: center; gap: 28px; }
+  .niche__stage::after { content: ""; position: absolute; inset: 50% 0 0; pointer-events: none; background: linear-gradient(180deg, rgba(14,12,10,0), rgba(14,12,10,.7)); opacity: var(--bar, 0); }
+  .niche .credit { position: absolute; z-index: 3; left: var(--pad); bottom: 24px; }
+  @media (max-width: 960px) {
+    .niche { height: auto; }
+    .niche__stage { position: relative; height: auto; min-height: 0; padding: calc(var(--top-h) + 24px) var(--pad) 96px; }
+    .niche__photo { position: relative; aspect-ratio: 4 / 5; clip-path: none; }
+    .niche__photo img { transform: none; }
+    .niche h1 { position: relative; display: block; margin-bottom: 20px; }
+    .niche h1 span { padding: 0; opacity: 1 !important; transform: none !important; text-align: left !important; }
+    .niche__bar { position: relative; left: 0; right: 0; bottom: 0; margin-top: 24px; flex-direction: column; align-items: start; opacity: 1; transform: none; }
+    .niche__stage::after { display: none; }
+    .niche .credit { position: relative; left: 0; bottom: 0; margin-top: 16px; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header class="top">
+  <a class="brand" href="../index.html">Карст</a>
+  <nav class="nav" aria-label="Разделы"><a href="../index.html#catalog">Каталог</a><a href="../index.html#finishes">Отделки</a><a href="../index.html#order">Как заказать</a></nav>
+  <a class="cart" href="../index.html#catalog">Корзина (0)</a>
+</header>
+<main>
+  <section class="niche" id="hero">
+    <div class="niche__stage">
+      <figure class="niche__photo"><img src="https://images.unsplash.com/photo-1779366034018-46311978eb66?w=2200&q=80&auto=format&fit=crop" alt="Консольная раковина из зелёного мрамора с хромированным смесителем на фоне деревянной панели с подсветкой"></figure>
+      <h1><span>Раковины, выточенные</span><span>из цельного камня</span></h1>
+      <div class="niche__bar">
+        <p>Каждая чаша вырезана из одного блока</p>
+        <div><a class="btn" href="../index.html#catalog">Открыть каталог</a><a class="link" href="../index.html#order">Заказать по размерам</a></div>
+      </div>
+      <p class="credit">Фото: <a href="https://unsplash.com/@___atmos">Caroline Badran</a>, Unsplash</p>
+    </div>
+  </section>
+  <section class="after"><div><p>Дальше идёт тот же каталог, что и в основном концепте.</p><a class="link" href="../index.html#catalog">К каталогу</a></div></section>
+</main>
+<nav class="switch" aria-label="Варианты первого экрана"><a href="index.html">Все</a><a href="1-voda.html">1 Вода</a><a href="2-nisha.html" aria-current="page">2 Ниша</a><a href="3-material.html">3 Материал</a><a href="4-riflenie.html">4 Рифление</a></nav>
+<script>
+(function () {
+  const root = document.documentElement, hero = document.getElementById('hero'), stage = hero.querySelector('.niche__stage');
+  const wide = matchMedia('(min-width: 961px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0;
+  function frame() {
+    raf = 0;
+    let p = 0;
+    if (wide.matches) { const r = hero.getBoundingClientRect(); p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); }
+    if (reduce.matches) p = 1;
+    const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    stage.style.setProperty('--e', e.toFixed(4));
+    stage.style.setProperty('--half', (2.4 + e * 63.6).toFixed(3) + 'vw');
+    stage.style.setProperty('--bar', Math.min(1, Math.max(0, (p - .62) / .3)).toFixed(3));
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  frame();
+  requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('is-in'); setTimeout(() => root.classList.add('is-done'), 1700); }));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карст — вариант 1 «Вода»</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="heroes.css">
+<style>
+  .pool { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: #0f1714; }
+  .pool img, .pool canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .pool canvas { opacity: 0; transition: opacity 1.2s var(--out); }
+  .has-gl .pool canvas { opacity: 1; }
+  .pool::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,14,12,.5) 0, rgba(10,14,12,0) 22%, rgba(10,14,12,0) 48%, rgba(10,14,12,.78) 100%); }
+  .pool__copy { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(72px, 9vh, 110px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; pointer-events: none; }
+  .pool__copy a { pointer-events: auto; }
+  .pool h1 { font: 500 var(--fs-h1)/.98 var(--sans); letter-spacing: -.045em; max-width: 12ch; }
+  .pool h1 span { display: block; overflow: hidden; }
+  .pool h1 span i { display: block; font-style: normal; transform: translateY(105%); transition: transform 1.2s var(--out); }
+  .pool h1 span + span i { transition-delay: .12s; }
+  .is-in .pool h1 span i { transform: none; }
+  .pool__act { display: flex; align-items: center; gap: 28px; opacity: 0; transition: opacity .9s .5s; }
+  .is-in .pool__act { opacity: 1; }
+  .hint { position: absolute; z-index: 2; top: calc(var(--top-h) + 12px); right: var(--pad); text-align: right; color: var(--ink); }
+  .pool .credit { position: absolute; z-index: 2; left: var(--pad); bottom: 24px; }
+  @media (max-width: 760px) { .pool__copy { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Карст</a>
+  <nav class="nav" aria-label="Разделы"><a href="../index.html#catalog">Каталог</a><a href="../index.html#finishes">Отделки</a><a href="../index.html#order">Как заказать</a></nav>
+  <a class="cart" href="../index.html#catalog">Корзина (0)</a>
+</header>
+<main>
+  <section class="pool" id="hero">
+    <img id="heroImg" crossorigin="anonymous" src="https://images.unsplash.com/photo-1791338768966-4a9f8255f559?w=2000&q=80&auto=format&fit=crop" alt="Каменная чаша фонтана с фестонами отбрасывает тень на воду в бассейне из белой плитки">
+    <canvas id="water" aria-hidden="true"></canvas>
+    <p class="hint mono">Проведите курсором<br>по воде</p>
+    <div class="pool__copy">
+      <h1><span><i>Раковины, выточенные</i></span><span><i>из цельного камня</i></span></h1>
+      <div class="pool__act"><a class="btn" href="../index.html#catalog">Открыть каталог</a><a class="link" href="../index.html#order">Заказать по размерам</a></div>
+    </div>
+    <p class="credit">Фото: <a href="https://unsplash.com/@astashov_artem">Artem Astashov</a>, Unsplash</p>
+  </section>
+  <section class="after"><div><p>Дальше идёт тот же каталог, что и в основном концепте.</p><a class="link" href="../index.html#catalog">К каталогу</a></div></section>
+</main>
+<nav class="switch" aria-label="Варианты первого экрана"><a href="index.html">Все</a><a href="1-voda.html" aria-current="page">1 Вода</a><a href="2-nisha.html">2 Ниша</a><a href="3-material.html">3 Материал</a><a href="4-riflenie.html">4 Рифление</a></nav>
+<script>
+  requestAnimationFrame(() => document.documentElement.classList.add('is-in'));
+</script>
+<script src="water.js"></script>
+</body>
+</html>

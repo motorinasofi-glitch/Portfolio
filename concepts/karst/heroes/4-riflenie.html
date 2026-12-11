@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карст — вариант 4 «Рифление»</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="heroes.css">
+<style>
+  /* фото нарезано на вертикальные ламели, как рифлёная травертиновая колонна; при прокрутке ламели сходятся в цельный кадр */
+  body { background: var(--paper); color: var(--paper-ink); }
+  .top { mix-blend-mode: normal; color: var(--paper-ink); }
+  .flute { position: relative; height: 240vh; }
+  .flute__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(24px, 3vw, 56px); padding: var(--top-h) var(--pad) clamp(56px, 7vh, 80px); }
+  .flute__col { --h: min(72vh, 860px); position: relative; width: calc(var(--h) * .6667); height: var(--h); display: flex; gap: calc((1 - var(--e, 0)) * .9vw); }
+  .sl { flex: 1; height: 100%; background-image: url(https://images.unsplash.com/photo-1763485956310-55f3c0e822d5?w=1400&q=80&auto=format&fit=crop); background-size: var(--W) var(--H); background-position: calc(var(--i) * var(--W) / -9) 0; background-repeat: no-repeat;
+    border-radius: calc((1 - var(--e, 0)) * 999px); transform: translateY(calc(var(--off) * (1 - var(--e, 0)))) scaleY(calc(1 - (1 - var(--e, 0)) * .08)); will-change: transform; }
+  .js:not(.is-in) .sl { transform: translateY(110vh); }
+  .js.is-in:not(.is-done) .sl { transition: transform 1.3s var(--out); transition-delay: calc(var(--i) * 55ms); }
+  .flute h1 { justify-self: end; text-align: right; font: 500 var(--fs-h1)/.98 var(--sans); letter-spacing: -.045em; max-width: 9ch; }
+  .flute__side { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(16px, 4vh, 40px); }
+  .flute__side p { font-size: 17px; line-height: 1.45; letter-spacing: -.01em; max-width: 26ch; color: #4a463f; }
+  .flute__act { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+  .flute .btn { background: var(--paper-ink); color: var(--paper); }
+  .flute .btn:hover { background: var(--moss); }
+  .flute .credit { color: #6d685f; font-size: 10px; }
+  .switch { background: rgba(28,26,23,.86); }
+  @media (max-width: 960px) {
+    .flute { height: auto; }
+    .flute__stage { position: relative; height: auto; grid-template-columns: 1fr; padding-top: calc(var(--top-h) + 24px); padding-bottom: 96px; }
+    .flute h1 { justify-self: start; text-align: left; max-width: none; }
+    .flute__col { --h: 120vw; width: 100%; height: var(--h); gap: 0; }
+    .sl { border-radius: 0; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<header class="top">
+  <a class="brand" href="../index.html">Карст</a>
+  <nav class="nav" aria-label="Разделы"><a href="../index.html#catalog">Каталог</a><a href="../index.html#finishes">Отделки</a><a href="../index.html#order">Как заказать</a></nav>
+  <a class="cart" href="../index.html#catalog">Корзина (0)</a>
+</header>
+<main>
+  <section class="flute" id="hero">
+    <div class="flute__stage">
+      <h1>Раковины, выточенные из цельного камня</h1>
+      <div class="flute__col" role="img" aria-label="Ванная со стенами из светлого камня и цельной каменной раковиной"></div>
+      <div class="flute__side">
+        <p>Чаша, столешница и опора из одного камня. Размер под вашу нишу.</p>
+        <div>
+          <div class="flute__act"><a class="btn" href="../index.html#catalog">Открыть каталог</a><a class="link" href="../index.html#order">Заказать по размерам</a></div>
+          <p class="credit" style="margin-top:20px">Фото: <a href="https://unsplash.com/@petepxl">Peter Muniz</a>, Unsplash</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="after"><div><p>Дальше идёт тот же каталог, что и в основном концепте.</p><a class="link" href="../index.html#catalog">К каталогу</a></div></section>
+</main>
+<nav class="switch" aria-label="Варианты первого экрана"><a href="index.html">Все</a><a href="1-voda.html">1 Вода</a><a href="2-nisha.html">2 Ниша</a><a href="3-material.html">3 Материал</a><a href="4-riflenie.html" aria-current="page">4 Рифление</a></nav>
+<script>
+(function () {
+  const root = document.documentElement, hero = document.getElementById('hero'), col = hero.querySelector('.flute__col');
+  const N = 9, wide = matchMedia('(min-width: 961px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  col.innerHTML = Array.from({ length: N }, (_, i) => '<span class="sl" style="--i:' + i + ';--off:' + (Math.sin(i / (N - 1) * Math.PI * 2) * 7).toFixed(2) + 'vh"></span>').join('');
+  function size() { const r = col.getBoundingClientRect(); col.style.setProperty('--W', r.width + 'px'); col.style.setProperty('--H', r.height + 'px'); }
+  let raf = 0;
+  function frame() {
+    raf = 0;
+    let p = 1;
+    if (wide.matches && !reduce.matches) { const r = hero.getBoundingClientRect(); p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) / .8)); }
+    const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    col.style.setProperty('--e', e.toFixed(4));
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', () => { size(); ask(); });
+  size(); frame();
+  requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('is-in'); setTimeout(() => root.classList.add('is-done'), 1900); }));
+})();
+</script>
+</body>
+</html>
