@@ -16,7 +16,7 @@ DATA = ROOT / 'data'
 DIST = ROOT / 'dist'
 
 # Что копируется в dist/ как есть
-STATIC = ['assets', 'styles.css', 'tokens.css', 'script.js', 'motion.css', 'motion.js', 'redmen-yearbook', 'redmen-yearbook-action-a', 'redmen-yearbook-action-b', 'concepts']
+STATIC = ['assets', 'styles.css', 'tokens.css', 'script.js', 'motion.css', 'motion.js', 'redmen-yearbook', 'redmen-yearbook-action-a', 'redmen-yearbook-action-b', 'redmen-yearbook-b4', 'concepts']
 
 # Языковые версии: куда кладём страницу и как из неё дойти до корня сайта
 LANGS = {
