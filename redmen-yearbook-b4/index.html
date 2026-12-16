@@ -81,8 +81,8 @@ function label(i){
   if(i===0)return '<b>Cover</b>';
   if(i>=PAGES.length-1)return '<b>Back cover</b>';
   const a=i%2===1?i:i-1;
-  if(pf&&pf.getOrientation()==='portrait')return 'Page <b>'+PAGES[i][1]+'</b> / 12';
-  return 'Pages <b>'+PAGES[a][1]+'–'+PAGES[a+1][1]+'</b> / 12';
+  if(pf&&pf.getOrientation()==='portrait')return 'Page <b>'+PAGES[i][1]+'</b> / 18';
+  return 'Pages <b>'+PAGES[a][1]+'–'+PAGES[a+1][1]+'</b> / 18';
 }
 function build(){
   const s=size();
