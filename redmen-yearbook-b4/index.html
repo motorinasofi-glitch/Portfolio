@@ -40,7 +40,7 @@ button.primary{background:var(--red);border-color:var(--red)}
 <div class="app">
   <header>
     <h1>Tewksbury <span>Redmen</span> 13U · Season 2026 · Action Edition · B4</h1>
-    <div class="sub">Yearbook · cover + 18 pages</div>
+    <div class="sub">Yearbook · cover + 20 pages</div>
   </header>
   <div class="stage" id="stage">
     <div class="loading" id="loading">Loading pages…</div>
@@ -59,8 +59,8 @@ button.primary{background:var(--red);border-color:var(--red)}
 <script>
 const PAGES=[
  ['00_front_cover','Cover'],
- ['page_01','1'],['page_02','2'],['page_03','3'],['page_04','4'],['page_05','5'],['page_06','6'],['page_07','7'],['page_08','8'],['page_09','9'],['page_10','10'],['page_11','11'],['page_12','12'],['page_13','13'],['page_14','14'],['page_15','15'],['page_16','16'],['page_17','17'],['page_18','18'],
- ['19_back_cover','Back cover']];
+ ['page_01','1'],['page_02','2'],['page_03','3'],['page_04','4'],['page_05','5'],['page_06','6'],['page_07','7'],['page_08','8'],['page_09','9'],['page_10','10'],['page_11','11'],['page_12','12'],['page_13','13'],['page_14','14'],['page_15','15'],['page_16','16'],['page_17','17'],['page_18','18'],['page_19','19'],['page_20','20'],
+ ['21_back_cover','Back cover']];
 const book=document.getElementById('book');
 PAGES.forEach(([f],i)=>{
   const d=document.createElement('div');d.className='page';
@@ -81,8 +81,8 @@ function label(i){
   if(i===0)return '<b>Cover</b>';
   if(i>=PAGES.length-1)return '<b>Back cover</b>';
   const a=i%2===1?i:i-1;
-  if(pf&&pf.getOrientation()==='portrait')return 'Page <b>'+PAGES[i][1]+'</b> / 18';
-  return 'Pages <b>'+PAGES[a][1]+'–'+PAGES[a+1][1]+'</b> / 18';
+  if(pf&&pf.getOrientation()==='portrait')return 'Page <b>'+PAGES[i][1]+'</b> / 20';
+  return 'Pages <b>'+PAGES[a][1]+'–'+PAGES[a+1][1]+'</b> / 20';
 }
 function build(){
   const s=size();
