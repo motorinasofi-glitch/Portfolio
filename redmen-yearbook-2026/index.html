@@ -65,7 +65,7 @@ const book=document.getElementById('book');
 PAGES.forEach(([f],i)=>{
   const d=document.createElement('div');d.className='page';
   if(i===0||i===PAGES.length-1)d.dataset.density='hard';
-  const im=document.createElement('img');im.src='pages/'+f+'.jpg?v=20261220l';im.alt=f;im.draggable=false;
+  const im=document.createElement('img');im.src='pages/'+f+'.jpg?v=20261220m';im.alt=f;im.draggable=false;
   d.appendChild(im);book.appendChild(d);
 });
 const RATIO=1415/1800;
