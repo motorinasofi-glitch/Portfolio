@@ -1,0 +1,4 @@
+data/.ht*
+!data/.htaccess
+uploads/*
+!uploads/.htaccess

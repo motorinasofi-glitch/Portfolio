@@ -1,0 +1,5 @@
+<?php
+const ICON_MAX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-10 10v10h10a10 10 0 0 0 0-20Zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>';
+const ICON_TG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1 .4-1 1.7 0 2l4.6 1.4 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.8 3.5c.6.4 1.5.1 1.6-.6L22.9 4.9c.2-.9-.7-1.6-1.5-1.3ZM10 14.6l-.5 3.5-1.4-4.3 9.6-6.1-7.7 6.9Z"/></svg>';
+const ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2ZM8.7 7c.3-.3.8-.2 1 .2l1 1.9c.2.3.1.7-.2 1l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.3-.3.7-.4 1-.2l1.9 1c.4.2.5.7.2 1l-.9.9c-.6.6-1.6.8-2.4.4-2.3-1.1-4.1-2.9-5.2-5.2-.4-.8-.2-1.8.4-2.4Z"/></svg>';
+const LOGO_MARK = '<svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M0 6a6 6 0 0 1 6-6h11v40H6a6 6 0 0 1-6-6Z"/><path d="M40 0A23 23 0 0 1 17 23V12A12 12 0 0 0 29 0Z"/><path d="M40 40A23 23 0 0 0 17 17v11a12 12 0 0 1 12 12Z"/></svg>';
